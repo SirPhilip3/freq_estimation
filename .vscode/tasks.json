@@ -10,6 +10,8 @@
                 "MisraGries.cpp",
                 "CountMin.cpp",
                 "UniversalHash.cpp",
+                "KWiseIndependentHashFamily.cpp",
+                "CountSketch.cpp",
                 "${file}",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}"

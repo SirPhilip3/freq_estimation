@@ -23,7 +23,11 @@ CountMin::CountMin(float epsilon, float delta) {
     s = std::ceil(2/epsilon);
     t = std::ceil(std::log(1/delta));
     table.resize(t, std::vector<int>(s, 0));
-    hashFunctions.resize(t, UniversalHash(s));
+    for (int i = 0; i < t; ++i) {
+        hashFunctions.emplace_back(s);
+        hashFunctions[i].printState(); // Print the state of each hash function
+    }
+    // hashFunctions.resize(t, UniversalHash(s));
 }
 
 // CountMin::CountMin(int t, int s): t(t), s(s) {

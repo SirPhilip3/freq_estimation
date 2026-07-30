@@ -8,6 +8,8 @@ private:
 public:
     UniversalHash(int m);
     int hash(int x) const;
+
+    void printState() const;
 };
 
 #endif // !UNIVERSALHASH_HPP

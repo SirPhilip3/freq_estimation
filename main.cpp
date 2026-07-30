@@ -18,7 +18,7 @@ int main() {
     // printf("Estimate for 42: %d\n", mg.estimate(42));
     // return 0;
 
-    CountMin cm(0.4, 0.1);
+    CountMin cm(0.01, 0.01);
     printf("t = %d, s = %d\n", cm.getT(), cm.getS());
     cm.printTable();
     printf("Inserting elements: 1, 2, 3, 1, 2, 3\n");
