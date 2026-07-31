@@ -30,23 +30,23 @@ void MisraGries::insert(int element) {
 
     MisraGries::printState();
 
-    bool found = false;
     for (auto& pair : table){
         if (pair.first == element) {
             pair.second++;
-            found = true;
-            continue;
+            return;
         }
     }
-    if(!found){
+    
+    if(table.size() < k) {
         table.push_back({element, 1});
     }
+
     if(table.size() == k) {
-        for (auto it = table.begin(); it != table.end();) {
-            it->second--;
-            ++it;
+        for (auto& pair : table) {
+            pair.second--;
         }
     }
+    
     for (auto it = table.begin(); it != table.end();) {
         if (it->second == 0) {
             it = table.erase(it);
