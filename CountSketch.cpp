@@ -1,29 +1,71 @@
 #include "KWiseIndependentHashFamily.hpp"
 
+#include <vector>
+#include <cmath>
+#include <algorithm>
+
 //! should use repetition for better accuracy
 class CountSketch
 {
 private:
-    KWiseIndependentHashFamily hashFunction;
-    int z;
+    
+    int t, b;
 
-    int sign(int x) const;
+    std::vector<std::vector<int>> table;
+    std::vector<KWiseIndependentHashFamily> bucketHashes; // t hashes from obj to 1-b
+    std::vector<KWiseIndependentHashFamily> signHashes; // t hasesh from obj to +1 -1
+
+    int sign(int row, int x) const;
+    int bucket(int row, int x) const;
 public:
-    CountSketch();
-    void insert(int x);
+    CountSketch(float error, float delta);
+    void add(int x);
     int estimate(int y) const;
 };
 
-CountSketch::CountSketch(): hashFunction(4), z(0) {}
+CountSketch::CountSketch(float error, float delta){
+    
+    t = std::ceil(4 / error);
+    b = std::ceil(std::log(2 / delta));
 
-int CountSketch::sign(int x) const {
-    return (hashFunction.hash(x) % 2 == 0) ? 1 : -1;
+    table.resize(t, std::vector<int>(b, 0));
+
+    for (int i = 0; i < t; ++i) {
+        bucketHashes.emplace_back(4); // 1-wise independent hash for bucket
+        signHashes.emplace_back(4); // 1-wise independent hash for sign
+    }
+
 }
 
-void CountSketch::insert(int x) {
-    z += sign(x);
+int CountSketch::sign(int row, int x) const {
+    return (bucketHashes[row].hash(x) % 2 == 0) ? 1 : -1;
+}
+
+int CountSketch::bucket(int row, int x) const {
+    return bucketHashes[row].hash(x) % b;
+}
+
+void CountSketch::add(int x) {
+    for (int i = 0; i < t; ++i) {
+        int bucketIndex = bucket(i, x);
+        int signValue = sign(i, x);
+        table[i][bucketIndex] += signValue;
+    }
 }
 
 int CountSketch::estimate(int y) const {
-    return z * sign(y);
+    std::vector<int> estimates(t);
+    for (int i = 0; i < t; ++i) {
+        int bucketIndex = bucket(i, y);
+        int signValue = sign(i, y);
+        estimates[i] = table[i][bucketIndex] * signValue;
+    }
+
+    // Compute the median of the estimates
+    std::sort(estimates.begin(), estimates.end());
+    if (t % 2 == 0) {
+        return (estimates[t / 2 - 1] + estimates[t / 2]) / 2;
+    } else {
+        return estimates[t / 2];
+    }
 }
