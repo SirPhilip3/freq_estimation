@@ -6,14 +6,19 @@
 class CountSketch
 {
 private:
-    KWiseIndependentHashFamily hashFunction;
-    int z;
+    
+    int t, b;
 
-    int sign(int x) const;
+    std::vector<std::vector<int>> table;
+    std::vector<KWiseIndependentHashFamily> bucketHashes; // t hashes from obj to 1-b
+    std::vector<KWiseIndependentHashFamily> signHashes; // t hasesh from obj to +1 -1
+
+    int sign(int row, int x) const;
+    int bucket(int row, int x) const;
 public:
-    CountSketch();
-    void insert(int x);
-    int estimate(int y) const;
+    CountSketch(float error, float delta);
+    void add(int x);
+    int estimate(int y) const; // given an element returns an estimate of its frequency
 };
 
 #endif // !COUNTSKETCH_HPP

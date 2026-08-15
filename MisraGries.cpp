@@ -10,7 +10,7 @@ public:
     MisraGries(float epsilon);
     // MisraGries(int k);
     void insert(int element);
-    int estimate(int element);
+    int estimate(int element); // given an element returns an estimate of its frequency
 
     void printState();
     int getK() const;

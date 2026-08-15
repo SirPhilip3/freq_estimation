@@ -12,7 +12,7 @@ public:
     CountMin(float epsilon, float delta);
     // CountMin(int t, int s);
     void insert(int element);
-    int estimate(int element);
+    int estimate(int element); // given an element returns an estimate of its frequency
 
     void printTable();
     int getT() const { return t; }

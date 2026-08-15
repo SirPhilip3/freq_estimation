@@ -20,7 +20,7 @@ private:
 public:
     CountSketch(float error, float delta);
     void add(int x);
-    int estimate(int y) const;
+    int estimate(int y) const; // given an element returns an estimate of its frequency
 };
 
 CountSketch::CountSketch(float error, float delta){
