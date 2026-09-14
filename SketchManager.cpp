@@ -1,11 +1,6 @@
 #include "SketchManager.hpp"
 #include <iostream>
 
-SketchManager::SketchManager(float epsilon, float delta) {
-    this->epsilon = epsilon;
-    this->delta = delta;
-}
-
 void SketchManager::enableMisraGries() {
     if (!misra_gries) {
         misra_gries = std::make_unique<MisraGries>(this->epsilon); 

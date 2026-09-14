@@ -6,6 +6,7 @@
 
 #include "HelpText.hpp"
 #include "SketchManager.hpp"
+#include "StreamService.hpp"
 #include "TUI.hpp"
 
 
@@ -22,7 +23,7 @@
 //     // void handleInput(int choice);
 // };
 
-TUI::TUI(SketchManager& manager) : sketchManager(manager) {
+TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager), streamService(service) {
     commandHandlers = {
         {"help", [](std::istringstream& args) {
             std::cout << HELP_TEXT;
@@ -35,21 +36,22 @@ TUI::TUI(SketchManager& manager) : sketchManager(manager) {
             std::cout << "Exiting the program." << std::endl;
             exit(0);
         }},
-        {"start", [](std::istringstream& args) {
+        {"start", [this](std::istringstream& args) {
 
             int seconds;
             if (args >> seconds) {
                 std::cout << "Starting the program for " << seconds << " seconds." << std::endl;
-                // Start processing input from Blitzortung for the specified time
+                streamService.start();
+                std::this_thread::sleep_for(std::chrono::seconds(seconds));
+                streamService.stop();
             } else {
                 std::cout << "Starting the program indefinitely." << std::endl;
-                // Start processing input from Blitzortung indefinitely
             }
         }},
-        {"stop", [](std::istringstream& args) {
+        {"stop", [this](std::istringstream& args) {
 
             std::cout << "Stopping the input stream." << std::endl;
-            // Stop processing input from Blitzortung
+            streamService.stop();
         }},
         {"sketch", [this](std::istringstream& args) {
             
@@ -68,26 +70,6 @@ TUI::TUI(SketchManager& manager) : sketchManager(manager) {
                 }
             }
         }},
-        {"epsilon", [](std::istringstream& args) {
-            // Handle the epsilon command
-            float value;
-            if (args >> value) {
-                std::cout << "Setting epsilon to: " << value << std::endl;
-                // Set the error parameter
-            } else {
-                std::cout << "Invalid epsilon value." << std::endl;
-            }
-        }},
-        {"delta", [](std::istringstream& args) {
-            // Handle the delta command
-            float value;
-            if (args >> value) {
-                std::cout << "Setting delta to: " << value << std::endl;
-                // Set the confidence parameter
-            } else {
-                std::cout << "Invalid delta value." << std::endl;
-            }
-        }},
         {"estimate", [](std::istringstream& args) {
             // Handle the estimate command
             int element;
@@ -101,7 +83,6 @@ TUI::TUI(SketchManager& manager) : sketchManager(manager) {
     // Add more command handlers here
     };
 }
-
 
 void TUI::run() {
     printf("Enter command (type 'help' for available commands): \n");

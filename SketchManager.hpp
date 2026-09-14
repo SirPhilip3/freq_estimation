@@ -17,7 +17,7 @@ private:
     float delta;
 
 public:
-    SketchManager(float epsilon, float delta);
+    SketchManager(float epsilon, float delta) : epsilon(epsilon), delta(delta) {};
     void enableMisraGries();
     void enableCountMin();
     void enableCountSketch();

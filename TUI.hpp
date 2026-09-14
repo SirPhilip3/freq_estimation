@@ -7,6 +7,7 @@
 #include <string>
 
 #include "SketchManager.hpp"
+#include "StreamService.hpp"
 
 using CommandHandler = std::function<void(std::istringstream&)>;
 
@@ -14,11 +15,13 @@ class TUI {
 private:
     SketchManager& sketchManager; // reference allo sketch manager usato
     std::unordered_map<std::string, CommandHandler> commandHandlers; // map of command handlers
+
+    StreamService& streamService; // reference to the StreamService
     // int selectedSketch;
     // float epsilon;
     // float delta;
 public:
-    TUI(SketchManager& manager);
+    TUI(SketchManager& manager, StreamService& service);
     void run();
     // void handleInput(int choice);
 };

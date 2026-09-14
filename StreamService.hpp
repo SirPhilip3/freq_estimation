@@ -1,0 +1,35 @@
+#ifndef STREAMSERVICE_HPP
+#define STREAMSERVICE_HPP
+
+#include <iostream>
+#include <thread>
+#include <atomic>
+
+#include <websocketpp/config/asio_client.hpp>
+#include <websocketpp/client.hpp>
+
+#include "SketchManager.hpp"
+
+using TlsClient = websocketpp::client<websocketpp::config::asio_tls_client>;
+
+class StreamService {    
+private:
+
+    std::unique_ptr<TlsClient> client;
+    websocketpp::connection_hdl connection_handle;
+
+    SketchManager& sketchManager;
+    std::thread worker;
+    std::atomic<bool> running = false;
+
+    void run();
+
+public:
+    StreamService(SketchManager& manager) : sketchManager(manager) {};
+    ~StreamService();
+    void start();
+    void stop();
+    bool status();
+};
+
+#endif

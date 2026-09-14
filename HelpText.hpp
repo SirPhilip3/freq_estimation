@@ -26,12 +26,6 @@ inline constexpr const char* HELP_TEXT = R"(Available commands:
 
       Note: Duplicate sketches will be ignored. Only the first 3 values will be considered.
 
-  epsilon <value>
-      Set the error parameter.
-
-  delta <value>
-      Set the confidence parameter.
-
   estimate <element>
       Estimate the frequency of an element.
 
