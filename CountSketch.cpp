@@ -4,24 +4,26 @@
 #include <cmath>
 #include <algorithm>
 
+#include "CountSketch.hpp"
+
 //! should use repetition for better accuracy
-class CountSketch
-{
-private:
+// class CountSketch
+// {
+// private:
     
-    int t, b;
+//     int t, b;
 
-    std::vector<std::vector<int>> table;
-    std::vector<KWiseIndependentHashFamily> bucketHashes; // t hashes from obj to 1-b
-    std::vector<KWiseIndependentHashFamily> signHashes; // t hasesh from obj to +1 -1
+//     std::vector<std::vector<int>> table;
+//     std::vector<KWiseIndependentHashFamily> bucketHashes; // t hashes from obj to 1-b
+//     std::vector<KWiseIndependentHashFamily> signHashes; // t hasesh from obj to +1 -1
 
-    int sign(int row, int x) const;
-    int bucket(int row, int x) const;
-public:
-    CountSketch(float error, float delta);
-    void add(int x);
-    int estimate(int y) const; // given an element returns an estimate of its frequency
-};
+//     int sign(int row, int x) const;
+//     int bucket(int row, int x) const;
+// public:
+//     CountSketch(float error, float delta);
+//     void add(int x);
+//     int estimate(int y) const; // given an element returns an estimate of its frequency
+// };
 
 CountSketch::CountSketch(float error, float delta){
     
@@ -45,7 +47,7 @@ int CountSketch::bucket(int row, int x) const {
     return bucketHashes[row].hash(x) % b;
 }
 
-void CountSketch::add(int x) {
+void CountSketch::insert(int x) {
     for (int i = 0; i < t; ++i) {
         int bucketIndex = bucket(i, x);
         int signValue = sign(i, x);

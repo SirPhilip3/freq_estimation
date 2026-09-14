@@ -12,9 +12,16 @@
                 "UniversalHash.cpp",
                 "KWiseIndependentHashFamily.cpp",
                 "CountSketch.cpp",
+                "TUI.cpp",
+                "SketchManager.cpp",
                 "${file}",
                 "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                "${fileDirname}/${fileBasenameNoExtension}",
+                "-lssl",
+                "-lcrypto",
+                "-pthread",
+                "-lpapi",
+                "-std=c++26"
             ],
             "options": {
                 "cwd": "${fileDirname}"

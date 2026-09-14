@@ -1,16 +1,18 @@
 #include <vector>
 #include <random>
 
-class KWiseIndependentHashFamily
-{
-private:
-    std::vector<int> polynomialCoefficients;
-    int k; // Degree of the polynomial
-public:
-    KWiseIndependentHashFamily(int k);
+#include "KWiseIndependentHashFamily.hpp"
 
-    int hash(int x) const;
-};
+// class KWiseIndependentHashFamily
+// {
+// private:
+//     std::vector<int> polynomialCoefficients;
+//     int k; // Degree of the polynomial
+// public:
+//     KWiseIndependentHashFamily(int k);
+
+//     int hash(int x) const;
+// };
 
 KWiseIndependentHashFamily::KWiseIndependentHashFamily(int k): k(k) {
     std::random_device rd;

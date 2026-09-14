@@ -2,19 +2,21 @@
 #include <iostream>
 #include <cmath>
 
-class MisraGries {
-private:
-    std::vector<std::pair<int, int>> table;
-    int k;
-public:
-    MisraGries(float epsilon);
-    // MisraGries(int k);
-    void insert(int element);
-    int estimate(int element); // given an element returns an estimate of its frequency
+#include "MisraGries.hpp"
 
-    void printState();
-    int getK() const;
-};
+// class MisraGries {
+// private:
+//     std::vector<std::pair<int, int>> table;
+//     int k;
+// public:
+//     MisraGries(float epsilon);
+//     // MisraGries(int k);
+//     void insert(int element);
+//     int estimate(int element); // given an element returns an estimate of its frequency
+
+//     void printState();
+//     int getK() const;
+// };
 
 // epsilon is the desired error rate
 MisraGries::MisraGries(float epsilon) : k(std::ceil(1/epsilon)) {}

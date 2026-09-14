@@ -17,7 +17,7 @@ private:
     int bucket(int row, int x) const;
 public:
     CountSketch(float error, float delta);
-    void add(int x);
+    void insert(int x);
     int estimate(int y) const; // given an element returns an estimate of its frequency
 };
 

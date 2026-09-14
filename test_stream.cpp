@@ -43,7 +43,7 @@ static std::vector<std::pair<uint32_t,std::string>> utf8_codepoints_with_strings
         i += len;
     }
 
-    for (const auto &p : out) std::cout << p.first << ':' << p.second << '\n';
+    // for (const auto &p : out) std::cout << p.first << ':' << p.second << '\n';
     return out;
 }
 
@@ -108,7 +108,7 @@ int main() {
 
             if (op == websocketpp::frame::opcode::text) {
                 std::string decoded = blitzortung_decode(p);
-                std::cout << decoded << std::endl;
+                // std::cout << decoded << std::endl;
             } else {
                 std::cout << "[binary frame] size=" << p.size() << "\n";
             }
