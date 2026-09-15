@@ -19,6 +19,8 @@ public:
     CountSketch(float error, float delta);
     void insert(int x);
     int estimate(int y) const; // given an element returns an estimate of its frequency
+
+    void printState() const;
 };
 
 #endif // !COUNTSKETCH_HPP

@@ -26,6 +26,8 @@ void SketchManager::enableCountSketch() {
 }
 
 void SketchManager::insert(int element) {
+    std::unique_lock lock(mtx); // Lock for thread safety
+
     if (misra_gries) {
         misra_gries->insert(element);
     }
@@ -34,5 +36,39 @@ void SketchManager::insert(int element) {
     }
     if (count_sketch) {
         count_sketch->insert(element);
+    }
+}
+
+void SketchManager::estimate(int element) {
+    std::shared_lock lock(mtx); // Shared lock for thread safety
+    
+    if (misra_gries) {
+        int estimate = misra_gries->estimate(element);
+        std::cout << "Misra-Gries estimate for " << element << ": " << estimate << std::endl;
+    }
+    if (count_min) {
+        int estimate = count_min->estimate(element);
+        std::cout << "CountMin estimate for " << element << ": " << estimate << std::endl;
+    }
+    if (count_sketch) {
+        int estimate = count_sketch->estimate(element);
+        std::cout << "CountSketch estimate for " << element << ": " << estimate << std::endl;
+    }
+}
+
+void SketchManager::printState() {
+    std::shared_lock lock(mtx); // Shared lock for thread safety
+
+    if (misra_gries) {
+        std::cout << "Misra-Gries state:\n";
+        misra_gries->printState();
+    }
+    if (count_min) {
+        std::cout << "CountMin state:\n";
+        count_min->printState();
+    }
+    if (count_sketch) {
+        std::cout << "CountSketch state:\n";
+        count_sketch->printState();
     }
 }

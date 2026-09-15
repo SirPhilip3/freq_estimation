@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 #include <algorithm>
+#include <iostream>
 
 #include "CountSketch.hpp"
 
@@ -69,5 +70,18 @@ int CountSketch::estimate(int y) const {
         return (estimates[t / 2 - 1] + estimates[t / 2]) / 2;
     } else {
         return estimates[t / 2];
+    }
+}
+
+void CountSketch::printState() const {
+    if(t > 10 || b > 10){
+        printf("Table too large to print\n");
+        return;
+    }
+    for (int i = 0; i < t; ++i) {
+        for (int j = 0; j < b; ++j) {
+            std::cout << table[i][j] << " ";
+        }
+        std::cout << std::endl;
     }
 }

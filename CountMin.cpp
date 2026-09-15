@@ -52,7 +52,7 @@ int CountMin::estimate(int element) {
     return min_val;
 }
 
-void CountMin::printTable(){
+void CountMin::printState() const {
     if(t > 10 || s > 10){
         printf("Table too large to print\n");
         return;

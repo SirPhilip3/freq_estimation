@@ -37,15 +37,12 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
             exit(0);
         }},
         {"start", [this](std::istringstream& args) {
-
             int seconds;
             if (args >> seconds) {
                 std::cout << "Starting the program for " << seconds << " seconds." << std::endl;
-                streamService.start();
-                std::this_thread::sleep_for(std::chrono::seconds(seconds));
-                streamService.stop();
             } else {
                 std::cout << "Starting the program indefinitely." << std::endl;
+                streamService.start();
             }
         }},
         {"stop", [this](std::istringstream& args) {
@@ -70,15 +67,25 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
                 }
             }
         }},
-        {"estimate", [](std::istringstream& args) {
+        {"estimate", [this](std::istringstream& args) {
             // Handle the estimate command
             int element;
             if (args >> element) {
                 std::cout << "Estimating frequency of element: " << element << std::endl;
-                // Estimate the frequency of the specified element
+                sketchManager.estimate(element);
             } else {
                 std::cout << "Invalid element for estimation." << std::endl;
             }
+        }},
+        {"status", [this](std::istringstream& args) {
+            // Handle the status command
+            bool isRunning = streamService.status();
+            std::cout << "Stream status: " << (isRunning ? "Running" : "Stopped") << std::endl;
+        }},
+        {"print", [this](std::istringstream& args) {
+            // Handle the print command
+            std::cout << "Current state of sketches:" << std::endl;
+            sketchManager.printState();
         }}
     // Add more command handlers here
     };

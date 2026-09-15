@@ -29,6 +29,12 @@ inline constexpr const char* HELP_TEXT = R"(Available commands:
   estimate <element>
       Estimate the frequency of an element.
 
+  status
+        Display the current status of the input stream (running or stopped).
+  
+  print
+        Print the current state of the sketches.
+
   exit
   quit
       Exit the program.

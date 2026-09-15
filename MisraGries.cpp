@@ -30,7 +30,7 @@ int MisraGries::getK() const {
 void MisraGries::insert(int element) {
     //! unoptimized implementation, as in the theory
 
-    MisraGries::printState();
+    // MisraGries::printState();
 
     for (auto& pair : table){
         if (pair.first == element) {

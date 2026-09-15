@@ -16,7 +16,7 @@ public:
     void insert(int element);
     int estimate(int element);
 
-    void printTable();
+    void printState() const;
     int getT() const { return t; }
     int getS() const { return s; }
 };

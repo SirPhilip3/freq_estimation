@@ -23,11 +23,13 @@ private:
     std::atomic<bool> running = false;
 
     void run();
+    void message_handler(websocketpp::connection_hdl, TlsClient::message_ptr msg);
 
 public:
     StreamService(SketchManager& manager) : sketchManager(manager) {};
     ~StreamService();
     void start();
+    void start(int seconds); // to implemetent
     void stop();
     bool status();
 };

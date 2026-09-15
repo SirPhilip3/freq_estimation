@@ -3,6 +3,9 @@
 
 #include <vector>
 #include <memory>
+#include <mutex>
+#include <shared_mutex>
+
 #include "MisraGries.hpp"
 #include "CountMin.hpp"
 #include "CountSketch.hpp"
@@ -16,13 +19,15 @@ private:
     float epsilon;
     float delta;
 
+    mutable std::shared_mutex mtx; 
+
 public:
     SketchManager(float epsilon, float delta) : epsilon(epsilon), delta(delta) {};
     void enableMisraGries();
     void enableCountMin();
     void enableCountSketch();
     void insert(int element);
-    int estimate(int element);
+    void estimate(int element);
     void printState(); 
 };
 

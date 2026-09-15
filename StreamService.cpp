@@ -4,6 +4,7 @@
 #include <sstream>
 #include <iomanip>
 #include <cstdint>
+#include <simdjson.h>
 
 // WebSocket++ Header-Only Includes
 #include <websocketpp/config/asio_client.hpp>
@@ -98,6 +99,49 @@ void StreamService::start() {
     worker = std::thread(&StreamService::run, this);
 }
 
+void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::message_ptr msg) {
+    auto op = msg->get_opcode();
+    const std::string& payload = msg->get_payload();
+
+    if (op == websocketpp::frame::opcode::text) {
+        std::string decoded = blitzortung_decode(payload);
+        // std::printf("received message of size %zu\n", decoded.size());
+
+        // Process the decoded message
+        simdjson::dom::parser parser;
+        simdjson::dom::element doc;
+        auto error = parser.parse(decoded).get(doc);
+        if (error) {
+            std::cerr << "[-] JSON parsing error: " << simdjson::error_message(error) << std::endl;
+            return;
+        }
+        
+        simdjson::dom::array signals;
+        error = doc["sig"].get<simdjson::dom::array>().get(signals);
+
+        if (error) {
+            std::cerr << "Missing or invalid 'sig' array: "
+                    << simdjson::error_message(error) << '\n';
+            return;
+        }
+
+        for (simdjson::dom::element signal : signals) {
+            int64_t station;
+
+            error = signal["sta"].get_int64().get(station);
+            if (error) {
+                std::cerr << "Invalid station ID: "
+                        << simdjson::error_message(error) << '\n';
+                continue;
+            }
+            sketchManager.insert(static_cast<int>(station));
+        }
+    } else {
+        std::cout << "not text opcode [binary frame] size="
+                  << payload.size() << '\n';
+    }
+}
+
 void StreamService::run() {
     try {
         client->clear_access_channels(websocketpp::log::alevel::all);
@@ -111,17 +155,8 @@ void StreamService::run() {
         });
 
         // Message handler: decode obfuscated text and print plain string
-        client->set_message_handler([](websocketpp::connection_hdl, tls_client::message_ptr msg) {
-            auto op = msg->get_opcode();
-            const std::string &p = msg->get_payload();
-
-            if (op == websocketpp::frame::opcode::text) {
-                std::string decoded = blitzortung_decode(p);
-                // std::cout << decoded << std::endl;
-                printf("recieved message of size %zu\n", decoded.size());
-            } else {
-                std::cout << "not text opcode [binary frame] size=" << p.size() << "\n";
-            }
+        client->set_message_handler([this](websocketpp::connection_hdl hdl, TlsClient::message_ptr msg) {
+            this->message_handler(hdl, msg);
         });
 
         websocketpp::lib::error_code ec;
@@ -181,7 +216,6 @@ void StreamService::stop() {
 bool StreamService::status() {
     return running.load();
 }
-
 
 StreamService::~StreamService() {
     stop();
