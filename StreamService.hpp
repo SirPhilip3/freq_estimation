@@ -9,6 +9,7 @@
 #include <websocketpp/client.hpp>
 
 #include "SketchManager.hpp"
+#include "Stats.hpp"
 
 using TlsClient = websocketpp::client<websocketpp::config::asio_tls_client>;
 
@@ -22,6 +23,8 @@ private:
     std::thread worker;
     std::atomic<bool> running = false;
 
+    Stats stats;
+
     void run();
     void message_handler(websocketpp::connection_hdl, TlsClient::message_ptr msg);
 
@@ -32,6 +35,9 @@ public:
     void start(int seconds); // to implemetent
     void stop();
     bool status();
+    const Stats& get_stats() const {
+        return stats;
+    }
 };
 
 #endif

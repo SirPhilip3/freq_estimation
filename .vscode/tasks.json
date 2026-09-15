@@ -15,6 +15,7 @@
                 "TUI.cpp",
                 "SketchManager.cpp",
                 "StreamService.cpp",
+                "Stats.cpp",
                 "${file}",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",

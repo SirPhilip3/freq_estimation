@@ -86,6 +86,11 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
             // Handle the print command
             std::cout << "Current state of sketches:" << std::endl;
             sketchManager.printState();
+        }},
+        {"stats", [this](std::istringstream& args) {
+            // Handle the stats command
+            std::cout << "Current statistics:" << std::endl;
+            streamService.get_stats().printStats(); 
         }}
     // Add more command handlers here
     };

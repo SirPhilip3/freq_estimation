@@ -6,6 +6,8 @@
 #include <cstdint>
 #include <simdjson.h>
 
+#include <chrono>
+
 // WebSocket++ Header-Only Includes
 #include <websocketpp/config/asio_client.hpp>
 #include <websocketpp/client.hpp>
@@ -14,6 +16,8 @@
 
 typedef websocketpp::client<websocketpp::config::asio_tls_client> tls_client;
 typedef websocketpp::lib::shared_ptr<websocketpp::lib::asio::ssl::context> ssl_context_ptr;
+
+using Clock = std::chrono::steady_clock;
 
 // SSL Initialization for WSS
 ssl_context_ptr on_tls_init(websocketpp::connection_hdl) {
@@ -100,16 +104,26 @@ void StreamService::start() {
 }
 
 void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::message_ptr msg) {
+
+    const auto total_start = Clock::now();
+
     auto op = msg->get_opcode();
     const std::string& payload = msg->get_payload();
 
     if (op == websocketpp::frame::opcode::text) {
+        
+        const auto decode_start = Clock::now();
         std::string decoded = blitzortung_decode(payload);
-        // std::printf("received message of size %zu\n", decoded.size());
+        const auto decode_end = Clock::now();
+        
+        stats.add_decypher_delay(
+            std::chrono::duration<double, std::nano>(decode_end - decode_start).count()
+        );
 
         // Process the decoded message
         simdjson::dom::parser parser;
         simdjson::dom::element doc;
+        
         auto error = parser.parse(decoded).get(doc);
         if (error) {
             std::cerr << "[-] JSON parsing error: " << simdjson::error_message(error) << std::endl;
@@ -125,6 +139,8 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
             return;
         }
 
+        const auto insertion_start = Clock::now();
+
         for (simdjson::dom::element signal : signals) {
             int64_t station;
 
@@ -136,10 +152,21 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
             }
             sketchManager.insert(static_cast<int>(station));
         }
+
+        const auto insertion_end = Clock::now();
+
+        stats.add_insertion_delay(
+            std::chrono::duration<double, std::nano>(insertion_end - insertion_start).count()
+        );
+
     } else {
         std::cout << "not text opcode [binary frame] size="
                   << payload.size() << '\n';
     }
+
+    stats.add_total_delay(
+        std::chrono::duration<double, std::nano>(Clock::now() - total_start).count()
+    );
 }
 
 void StreamService::run() {
