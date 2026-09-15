@@ -41,11 +41,11 @@ CountSketch::CountSketch(float error, float delta){
 }
 
 int CountSketch::sign(int row, int x) const {
-    return (bucketHashes[row].hash(x) % 2 == 0) ? 1 : -1;
+    return (((signHashes[row].hash(x) % 2)+2)%2 == 0) ? 1 : -1;
 }
 
 int CountSketch::bucket(int row, int x) const {
-    return bucketHashes[row].hash(x) % b;
+    return ((bucketHashes[row].hash(x) % b)+b)%b; //! +b %b to ensure non-negative index MAYBE WRONG FIX
 }
 
 void CountSketch::insert(int x) {

@@ -35,6 +35,9 @@ inline constexpr const char* HELP_TEXT = R"(Available commands:
   print
         Print the current state of the sketches.
 
+  stats
+        Print the statistics of the program, including total delay, decypher delay, and insertion delay.
+        
   exit
   quit
       Exit the program.

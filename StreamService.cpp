@@ -126,7 +126,7 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
         
         auto error = parser.parse(decoded).get(doc);
         if (error) {
-            std::cerr << "[-] JSON parsing error: " << simdjson::error_message(error) << std::endl;
+            std::cout << "[-] JSON parsing error: " << simdjson::error_message(error) << std::endl;
             return;
         }
         
@@ -134,7 +134,7 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
         error = doc["sig"].get<simdjson::dom::array>().get(signals);
 
         if (error) {
-            std::cerr << "Missing or invalid 'sig' array: "
+            std::cout << "Missing or invalid 'sig' array: "
                     << simdjson::error_message(error) << '\n';
             return;
         }
@@ -146,7 +146,7 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
 
             error = signal["sta"].get_int64().get(station);
             if (error) {
-                std::cerr << "Invalid station ID: "
+                std::cout << "Invalid station ID: "
                         << simdjson::error_message(error) << '\n';
                 continue;
             }
@@ -192,7 +192,7 @@ void StreamService::run() {
         auto con = client->get_connection(uri, ec);
         
         if (ec) {
-            std::cerr << "[-] Connection error: " << ec.message() << std::endl;
+            std::cout << "[-] Connection error: " << ec.message() << std::endl;
             running.store(false);
             return;
         }
@@ -206,7 +206,7 @@ void StreamService::run() {
         client->run(); // Event loop
 
     } catch (const std::exception& e) {
-        std::cerr << "[-] Exception: " << e.what() << std::endl;
+        std::cout << "[-] Exception: " << e.what() << std::endl;
     }
 
     running.store(false);
@@ -228,7 +228,7 @@ void StreamService::stop() {
         );
 
         if (ec && ec != websocketpp::error::invalid_state) {
-            std::cerr << "Close error: "
+            std::cout << "Close error: "
                       << ec.message() << '\n';
         }
     }
