@@ -170,46 +170,103 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
 }
 
 void StreamService::run() {
-    try {
-        client->clear_access_channels(websocketpp::log::alevel::all);
-        client->init_asio();
-        client->set_tls_init_handler(&on_tls_init);
+    int max_retries = 5;
+    for (int attempt = 1; attempt <= max_retries; ++attempt) {
+        for (const std::string& uri : servers) {
+            if (!running.load()) {
+                break;
+            }
 
-        // Send subscription handshake on connection open
-        client->set_open_handler([this](websocketpp::connection_hdl hdl) {
-            std::cout << "[+] Connected! Streaming incoming (decoded) text...\n" << std::endl;
-            client->send(hdl, "{\"a\":111}", websocketpp::frame::opcode::text);
-        });
+            std::cerr << "Connection attempt "
+                      << attempt << "/" << max_retries
+                      << ": " << uri << '\n';
 
-        // Message handler: decode obfuscated text and print plain string
-        client->set_message_handler([this](websocketpp::connection_hdl hdl, TlsClient::message_ptr msg) {
-            this->message_handler(hdl, msg);
-        });
-
-        websocketpp::lib::error_code ec;
-
-        std::string uri = "wss://ws1.blitzortung.org/";
-        auto con = client->get_connection(uri, ec);
-        
-        if (ec) {
-            std::cout << "[-] Connection error: " << ec.message() << std::endl;
-            running.store(false);
-            return;
+            if (!connect_and_run(uri)) {
+                std::cerr << "Failed to connect to " << uri << '\n';
+            }
         }
-        
-        connection_handle = con->get_handle();
+    }
+    running.store(false);
+    printf("Connection attempts exhausted.\n");
+}
 
-        con->append_header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
-        con->append_header("Origin", "https://map.blitzortung.org");
+void StreamService::configure_client() {
+    client->clear_access_channels(websocketpp::log::alevel::all);
+    client->init_asio();
+    client->set_tls_init_handler(&on_tls_init);
 
-        client->connect(con);
-        client->run(); // Event loop
+    // Send subscription handshake on connection open
+    client->set_open_handler([this](websocketpp::connection_hdl hdl) {
+        std::cout << "[+] Connected! Streaming incoming (decoded) text...\n" << std::endl;
+        client->send(hdl, "{\"a\":111}", websocketpp::frame::opcode::text);
+    });
 
-    } catch (const std::exception& e) {
-        std::cout << "[-] Exception: " << e.what() << std::endl;
+    // Message handler: decode obfuscated text and print plain string
+    client->set_message_handler([this](websocketpp::connection_hdl hdl, TlsClient::message_ptr msg) {
+        this->message_handler(hdl, msg);
+    });
+
+    client->set_close_handler(
+        [this](websocketpp::connection_hdl hdl) {
+            websocketpp::lib::error_code ec;
+            auto connection = client->get_con_from_hdl(hdl, ec);
+
+            if (!ec) {
+                std::cerr << "Connection closed. Remote code: "
+                        << connection->get_remote_close_code()
+                        << ", reason: "
+                        << connection->get_remote_close_reason()
+                        << '\n';
+            }
+
+            // running.store(false);
+        }
+    );
+
+    client->set_fail_handler(
+        [this](websocketpp::connection_hdl hdl) {
+            websocketpp::lib::error_code ec;
+            auto connection = client->get_con_from_hdl(hdl, ec);
+
+            if (!ec) {
+                std::cerr << "Connection failed: "
+                        << connection->get_ec().message()
+                        << '\n';
+            }
+
+            // running.store(false);
+        }
+    );
+}
+
+bool StreamService::connect_and_run(const std::string& uri) {
+    client = std::make_unique<TlsClient>();
+    configure_client();
+
+    websocketpp::lib::error_code ec;
+    auto con = client->get_connection(uri, ec);
+
+    if (ec) {
+        std::cerr << "Cannot connect to " << uri
+                  << ": " << ec.message() << '\n';
+        return false;
     }
 
-    running.store(false);
+    connection_handle = con->get_handle();
+
+    con->append_header(
+        "User-Agent",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+    );
+    con->append_header(
+        "Origin",
+        "https://map.blitzortung.org"
+    );
+
+    client->connect(con);
+    client->run();
+
+    return true;
 }
 
 void StreamService::stop() {
