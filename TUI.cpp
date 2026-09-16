@@ -91,7 +91,23 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
             // Handle the stats command
             std::cout << "Current statistics:" << std::endl;
             streamService.get_stats().printStats(); 
-        }}
+        }},
+        {"validate", [this](std::istringstream& args) {
+            // Handle the validate command
+            int element;
+            if (args >> element) {
+                std::cout << "Validating frequency of element: " << element << std::endl;
+                auto results = sketchManager.validate(element);
+                for (const auto& result : results) {
+                    std::cout << "Element: " << result.element
+                              << ", Exact Count: " << result.exact_count
+                              << ", Sketch Estimate: " << result.sketch_estimate
+                              << ", Error: " << result.error << std::endl;
+                }
+            } else {
+                std::cout << "Invalid element for validation." << std::endl;
+            }
+        }},
     // Add more command handlers here
     };
 }

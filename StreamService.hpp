@@ -29,6 +29,7 @@ private:
     SketchManager& sketchManager;
     std::thread worker;
     std::atomic<bool> running = false;
+    std::atomic<bool> should_stop = false;
 
     Stats stats;
 

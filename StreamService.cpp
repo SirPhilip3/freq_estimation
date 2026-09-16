@@ -99,6 +99,8 @@ void StreamService::start() {
         std::cout << "Stream is already running.\n";
         return;
     }
+
+    should_stop.store(false);
     client = std::make_unique<TlsClient>();
     worker = std::thread(&StreamService::run, this);
 }
@@ -170,19 +172,22 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
 }
 
 void StreamService::run() {
-    int max_retries = 5;
-    for (int attempt = 1; attempt <= max_retries; ++attempt) {
+    int retries = 0; //! stops after 5 succesfull connection 
+    while(retries < 5) {
         for (const std::string& uri : servers) {
             if (!running.load()) {
                 break;
             }
 
-            std::cerr << "Connection attempt "
-                      << attempt << "/" << max_retries
-                      << ": " << uri << '\n';
+            std::cerr << "Connection attempt " << ": " << uri << '\n';
 
             if (!connect_and_run(uri)) {
-                std::cerr << "Failed to connect to " << uri << '\n';
+                std::cerr << "Failed to connect to " << uri << " (attempts " << (retries + 1) << ")\n";
+                ++retries;
+            }
+
+            if (should_stop.load()) {
+                return;
             }
         }
     }
@@ -288,6 +293,8 @@ void StreamService::stop() {
             std::cout << "Close error: "
                       << ec.message() << '\n';
         }
+
+        should_stop.store(true);
     }
     if (worker.joinable()) {
         worker.join();

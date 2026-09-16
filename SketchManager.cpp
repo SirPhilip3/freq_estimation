@@ -28,15 +28,11 @@ void SketchManager::enableCountSketch() {
 void SketchManager::insert(int element) {
     std::unique_lock lock(mtx); // Lock for thread safety
 
-    if (misra_gries) {
-        misra_gries->insert(element);
-    }
-    if (count_min) {
-        count_min->insert(element);
-    }
-    if (count_sketch) {
-        count_sketch->insert(element);
-    }
+    ++this->exact_counts[element]; // Update exact count for validation
+
+    if (misra_gries) misra_gries->insert(element);
+    if (count_min) count_min->insert(element);
+    if (count_sketch) count_sketch->insert(element);
 }
 
 void SketchManager::estimate(int element) {
@@ -71,4 +67,37 @@ void SketchManager::printState() {
         std::cout << "CountSketch state:\n";
         count_sketch->printState();
     }
+}
+
+std::vector<ValidationResult> SketchManager::validate(int element) {
+    std::shared_lock lock(mtx); // Shared lock for thread safety
+
+    std::vector<ValidationResult> results;
+
+    if (misra_gries) { // more modular to avoid repetition, but for now it's fine
+        ValidationResult result;
+        result.element = element;
+        result.exact_count = this->exact_counts[element];
+        result.sketch_estimate = misra_gries->estimate(element);
+        result.error = static_cast<int>(result.sketch_estimate - result.exact_count);
+        results.push_back(result);
+    }
+    if (count_min) {
+        ValidationResult result;
+        result.element = element;
+        result.exact_count = this->exact_counts[element];
+        result.sketch_estimate = count_min->estimate(element);
+        result.error = static_cast<int>(result.sketch_estimate - result.exact_count);
+        results.push_back(result);
+    }
+    if (count_sketch) {
+        ValidationResult result;
+        result.element = element;
+        result.exact_count = this->exact_counts[element];
+        result.sketch_estimate = count_sketch->estimate(element);
+        result.error = static_cast<int>(result.sketch_estimate - result.exact_count);
+        results.push_back(result);
+    }
+
+    return results;
 }

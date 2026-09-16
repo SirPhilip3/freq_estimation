@@ -5,10 +5,21 @@
 #include <memory>
 #include <mutex>
 #include <shared_mutex>
+#include <cstdint>
+#include <unordered_map>
 
 #include "MisraGries.hpp"
 #include "CountMin.hpp"
 #include "CountSketch.hpp"
+
+
+struct ValidationResult {
+    int element;
+    std::uint64_t exact_count;
+    int sketch_estimate;
+    int error;
+};
+
 
 class SketchManager {
 private:
@@ -21,14 +32,19 @@ private:
 
     mutable std::shared_mutex mtx; 
 
+    std::unordered_map<int, std::uint64_t> exact_counts; // for validation and testing purposes
+    bool validation_enabled = true; // Flag to enable/disable validation
+
 public:
-    SketchManager(float epsilon, float delta) : epsilon(epsilon), delta(delta) {};
+    SketchManager(float epsilon, float delta, bool validation) : epsilon(epsilon), delta(delta), validation_enabled(validation) {};
     void enableMisraGries();
     void enableCountMin();
     void enableCountSketch();
     void insert(int element);
     void estimate(int element);
     void printState(); 
+
+    std::vector<ValidationResult> validate(int element);
 };
 
 #endif // SKETCHMANAGER_HPP
