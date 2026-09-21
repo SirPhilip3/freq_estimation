@@ -11,6 +11,41 @@
 
 #include <cstdint>
 
+// TUI::TUI(SketchManager& manager) : sketchManager(manager) {
+//     this->streamService = *(new StreamService(manager)); //! Create a dummy StreamService for offline mode NOT USED
+//     commandHandlers = {
+//         {"help", [](std::istringstream& args) {
+//             std::cout << HELP_TEXT;
+//         }},
+//         {"exit", [](std::istringstream& args) {
+//             std::cout << "Exiting the program." << std::endl;
+//             exit(0);
+//         }},
+//         {"quit", [](std::istringstream& args) {
+//             std::cout << "Exiting the program." << std::endl;
+//             exit(0);
+//         }},
+//        {"validate", [this](std::istringstream& args) {
+//             // Handle the validate command
+//             std::uint64_t element;
+//             if (args >> element) {
+//                 std::cout << "Validating frequency of element: " << element << std::endl;
+//                 auto results = sketchManager.validate(element);
+//                 for (const auto& result : results) {
+//                     std::cout << "Element: " << result.element
+//                               << "sketch name: " << result.sketch_name
+//                               << ", Exact Count: " << result.exact_count
+//                               << ", Sketch Estimate: " << result.sketch_estimate
+//                               << ", Error: " << result.error << std::endl;
+//                 }
+//             } else {
+//                 std::cout << "Invalid element for validation." << std::endl;
+//             }
+//         }},
+//     // Add more command handlers here
+//     };
+// }
+
 TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager), streamService(service) {
     commandHandlers = {
         {"help", [](std::istringstream& args) {

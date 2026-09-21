@@ -54,7 +54,7 @@ std::uint64_t MisraGries::estimate(std::uint64_t element) {
 void MisraGries::printState() {
     printf("Current state of table: ");
     for (const auto& pair : table) {
-        printf("(%d, %d) ", pair.first, pair.second);
+        std::cout << "(" << pair.first << ", " << pair.second << ") ";
     }
-    printf("\n");
+    std::cout << std::endl;
 }

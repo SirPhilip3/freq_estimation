@@ -18,6 +18,7 @@ private:
 
     StreamService& streamService; // reference to the StreamService
 public:
+    TUI(SketchManager& manager); //! usato solo se voglio usare la TUI con lo stream offline
     TUI(SketchManager& manager, StreamService& service);
     void run();
 };

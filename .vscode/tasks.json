@@ -16,6 +16,7 @@
                 "SketchManager.cpp",
                 "StreamService.cpp",
                 "Stats.cpp",
+                "OfflineStreamService.cpp",
                 "${file}",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",
