@@ -2,14 +2,15 @@
 #define COUNTMIN_HPP
 
 #include <vector>
-#include "UniversalHash.hpp"
+// #include "UniversalHash.hpp"
+#include "KWiseIndependentHashFamily.hpp"
 
 class CountMin
 {
 private:
     int t, s;
     std::vector<std::vector<int>> table;
-    std::vector<UniversalHash> hashFunctions;
+    std::vector<KWiseIndependentHashFamily> hashFunctions;
 public:
     CountMin(float epsilon, float delta);
     // CountMin(int t, int s);

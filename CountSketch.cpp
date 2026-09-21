@@ -8,28 +8,11 @@
 #include "CountSketch.hpp"
 
 //! should use repetition for better accuracy
-// class CountSketch
-// {
-// private:
-    
-//     int t, b;
-
-//     std::vector<std::vector<int>> table;
-//     std::vector<KWiseIndependentHashFamily> bucketHashes; // t hashes from obj to 1-b
-//     std::vector<KWiseIndependentHashFamily> signHashes; // t hasesh from obj to +1 -1
-
-//     int sign(int row, int x) const;
-//     int bucket(int row, int x) const;
-// public:
-//     CountSketch(float error, float delta);
-//     void add(int x);
-//     int estimate(int y) const; // given an element returns an estimate of its frequency
-// };
 
 CountSketch::CountSketch(float error, float delta){
     
-    t = std::ceil(4 / error);
-    b = std::ceil(std::log(2 / delta));
+    b = std::ceil(4 / error);
+    t = std::ceil(std::log(2 / delta));
 
     table.resize(t, std::vector<int>(b, 0));
 

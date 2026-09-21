@@ -15,7 +15,7 @@ int main() {
     printf("delta: ");
     std::cin >> delta;
 
-    SketchManager manager(epsilon, delta);
+    SketchManager manager(epsilon, delta, true);
 
     StreamService streamService(manager);
 

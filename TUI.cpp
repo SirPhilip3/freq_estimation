@@ -9,20 +9,6 @@
 #include "StreamService.hpp"
 #include "TUI.hpp"
 
-
-// class TUI {
-// private:
-//     SketchManager& sketchManager; // reference allo sketch manager usato
-//     std::unordered_map<std::string, CommandHandler> commandHandlers; // map of command handlers
-//     // int selectedSketch;
-//     // float epsilon;
-//     // float delta;
-// public:
-//     TUI(SketchManager& manager);
-//     void run();
-//     // void handleInput(int choice);
-// };
-
 TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager), streamService(service) {
     commandHandlers = {
         {"help", [](std::istringstream& args) {
@@ -100,6 +86,7 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
                 auto results = sketchManager.validate(element);
                 for (const auto& result : results) {
                     std::cout << "Element: " << result.element
+                              << "sketch name: " << result.sketch_name
                               << ", Exact Count: " << result.exact_count
                               << ", Sketch Estimate: " << result.sketch_estimate
                               << ", Error: " << result.error << std::endl;

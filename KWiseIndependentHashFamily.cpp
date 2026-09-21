@@ -2,18 +2,6 @@
 #include <random>
 
 #include "KWiseIndependentHashFamily.hpp"
-
-// class KWiseIndependentHashFamily
-// {
-// private:
-//     std::vector<int> polynomialCoefficients;
-//     int k; // Degree of the polynomial
-// public:
-//     KWiseIndependentHashFamily(int k);
-
-//     int hash(int x) const;
-// };
-
 KWiseIndependentHashFamily::KWiseIndependentHashFamily(int k): k(k) {
     std::random_device rd;
     std::mt19937 gen(rd());

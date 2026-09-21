@@ -7,9 +7,9 @@ class CountSketch
 {
 private:
     
-    int t, b;
+    std::size_t t, b;
 
-    std::vector<std::vector<int>> table;
+    std::vector<std::vector<int>> table; 
     std::vector<KWiseIndependentHashFamily> bucketHashes; // t hashes from obj to 1-b
     std::vector<KWiseIndependentHashFamily> signHashes; // t hasesh from obj to +1 -1
 

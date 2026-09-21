@@ -18,6 +18,7 @@ struct ValidationResult {
     std::uint64_t exact_count;
     int sketch_estimate;
     int error;
+    std::string sketch_name; // Name of the sketch for identification
 };
 
 

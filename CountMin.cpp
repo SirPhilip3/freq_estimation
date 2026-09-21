@@ -1,24 +1,8 @@
 #include <vector>
 #include <random>
-#include "UniversalHash.hpp"
+// #include "UniversalHash.hpp" //!NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+#include "KWiseIndependentHashFamily.hpp"
 #include "CountMin.hpp"
-
-// class CountMin
-// {
-// private:
-//     int t, s;
-//     std::vector<std::vector<int>> table;
-//     std::vector<UniversalHash> hashFunctions;
-// public:
-//     CountMin(float epsilon, float delta);
-//     // CountMin(int t, int s);
-//     void insert(int element);
-//     int estimate(int element); // given an element returns an estimate of its frequency
-
-//     void printTable();
-//     int getT() const { return t; }
-//     int getS() const { return s; }
-// };
 
 CountMin::CountMin(float epsilon, float delta) {
     s = std::ceil(2/epsilon);
@@ -26,7 +10,7 @@ CountMin::CountMin(float epsilon, float delta) {
     table.resize(t, std::vector<int>(s, 0));
     for (int i = 0; i < t; ++i) {
         hashFunctions.emplace_back(s);
-        hashFunctions[i].printState(); // Print the state of each hash function
+        // hashFunctions[i].printState(); // Print the state of each hash function
     }
     // hashFunctions.resize(t, UniversalHash(s));
 }

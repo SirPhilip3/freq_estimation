@@ -76,6 +76,7 @@ std::vector<ValidationResult> SketchManager::validate(int element) {
 
     if (misra_gries) { // more modular to avoid repetition, but for now it's fine
         ValidationResult result;
+        result.sketch_name = "Misra-Gries";
         result.element = element;
         result.exact_count = this->exact_counts[element];
         result.sketch_estimate = misra_gries->estimate(element);
@@ -84,6 +85,7 @@ std::vector<ValidationResult> SketchManager::validate(int element) {
     }
     if (count_min) {
         ValidationResult result;
+        result.sketch_name = "CountMin";
         result.element = element;
         result.exact_count = this->exact_counts[element];
         result.sketch_estimate = count_min->estimate(element);
@@ -92,6 +94,7 @@ std::vector<ValidationResult> SketchManager::validate(int element) {
     }
     if (count_sketch) {
         ValidationResult result;
+        result.sketch_name = "CountSketch";
         result.element = element;
         result.exact_count = this->exact_counts[element];
         result.sketch_estimate = count_sketch->estimate(element);

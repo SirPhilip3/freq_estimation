@@ -17,12 +17,8 @@ private:
     std::unordered_map<std::string, CommandHandler> commandHandlers; // map of command handlers
 
     StreamService& streamService; // reference to the StreamService
-    // int selectedSketch;
-    // float epsilon;
-    // float delta;
 public:
     TUI(SketchManager& manager, StreamService& service);
     void run();
-    // void handleInput(int choice);
 };
 #endif // TUI_HPP

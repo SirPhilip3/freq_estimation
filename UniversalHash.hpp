@@ -4,10 +4,10 @@
 class UniversalHash
 {
 private:
-    int rand_a, rand_b, p, m;
+    long long rand_a, rand_b, p, m;
 public:
-    UniversalHash(int m);
-    int hash(int x) const;
+    UniversalHash(long long m);
+    long long hash(long long x) const;
 
     void printState() const;
 };

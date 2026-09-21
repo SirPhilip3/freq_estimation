@@ -6,7 +6,7 @@
 class KWiseIndependentHashFamily
 {
 private:
-    std::vector<int> polynomialCoefficients;
+    std::vector<long> polynomialCoefficients;
     int k; // Degree of the polynomial
 public:
     KWiseIndependentHashFamily(int k);
