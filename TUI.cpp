@@ -9,6 +9,8 @@
 #include "StreamService.hpp"
 #include "TUI.hpp"
 
+#include <cstdint>
+
 TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager), streamService(service) {
     commandHandlers = {
         {"help", [](std::istringstream& args) {
@@ -55,7 +57,7 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
         }},
         {"estimate", [this](std::istringstream& args) {
             // Handle the estimate command
-            int element;
+            std::uint64_t element;
             if (args >> element) {
                 std::cout << "Estimating frequency of element: " << element << std::endl;
                 sketchManager.estimate(element);
@@ -80,7 +82,7 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
         }},
         {"validate", [this](std::istringstream& args) {
             // Handle the validate command
-            int element;
+            std::uint64_t element;
             if (args >> element) {
                 std::cout << "Validating frequency of element: " << element << std::endl;
                 auto results = sketchManager.validate(element);

@@ -14,37 +14,36 @@ CountSketch::CountSketch(float error, float delta){
     b = std::ceil(4 / error);
     t = std::ceil(std::log(2 / delta));
 
-    table.resize(t, std::vector<int>(b, 0));
+    table.resize(t, std::vector<std::int64_t>(b, 0));
 
-    for (int i = 0; i < t; ++i) {
-        bucketHashes.emplace_back(4); // 1-wise independent hash for bucket
-        signHashes.emplace_back(4); // 1-wise independent hash for sign
+    for (std::size_t i = 0; i < t; ++i) {
+        bucketHashes.emplace_back(3, b); // 4-wise independent hash for bucket
+        signHashes.emplace_back(3, 2); // 4-wise independent hash for sign
     }
 
 }
 
-int CountSketch::sign(int row, int x) const {
-    return (((signHashes[row].hash(x) % 2)+2)%2 == 0) ? 1 : -1;
+
+int CountSketch::sign(std::size_t row, std::uint64_t x) const {
+    return signHashes[row].hash(x) == 0 ? 1 : -1;
 }
 
-int CountSketch::bucket(int row, int x) const {
-    return ((bucketHashes[row].hash(x) % b)+b)%b; //! +b %b to ensure non-negative index MAYBE WRONG FIX
+std::size_t CountSketch::bucket(std::size_t row, std::uint64_t x) const {
+    return bucketHashes[row].hash(x);
 }
 
-void CountSketch::insert(int x) {
-    for (int i = 0; i < t; ++i) {
-        int bucketIndex = bucket(i, x);
-        int signValue = sign(i, x);
-        table[i][bucketIndex] += signValue;
+void CountSketch::insert(std::uint64_t x) {
+    for (std::size_t i = 0; i < t; ++i) {
+        std::size_t bucketIndex = bucket(i, x);
+        table[i][bucketIndex] += sign(i, x);
     }
 }
 
-int CountSketch::estimate(int y) const {
-    std::vector<int> estimates(t);
-    for (int i = 0; i < t; ++i) {
-        int bucketIndex = bucket(i, y);
-        int signValue = sign(i, y);
-        estimates[i] = table[i][bucketIndex] * signValue;
+std::int64_t CountSketch::estimate(std::uint64_t y) const {
+    std::vector<std::int64_t> estimates(t);
+    for (std::size_t i = 0; i < t; ++i) {
+        std::size_t bucketIndex = bucket(i, y);
+        estimates[i] = table[i][bucketIndex] * sign(i, y);
     }
 
     // Compute the median of the estimates

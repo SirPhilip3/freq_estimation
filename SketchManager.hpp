@@ -14,10 +14,10 @@
 
 
 struct ValidationResult {
-    int element;
+    std::uint64_t element;
     std::uint64_t exact_count;
-    int sketch_estimate;
-    int error;
+    std::int64_t sketch_estimate;
+    std::int64_t error;
     std::string sketch_name; // Name of the sketch for identification
 };
 
@@ -33,7 +33,7 @@ private:
 
     mutable std::shared_mutex mtx; 
 
-    std::unordered_map<int, std::uint64_t> exact_counts; // for validation and testing purposes
+    std::unordered_map<std::uint64_t, std::uint64_t> exact_counts; // for validation and testing purposes
     bool validation_enabled = true; // Flag to enable/disable validation
 
 public:
@@ -41,11 +41,11 @@ public:
     void enableMisraGries();
     void enableCountMin();
     void enableCountSketch();
-    void insert(int element);
-    void estimate(int element);
+    void insert(std::uint64_t element);
+    void estimate(std::uint64_t element);
     void printState(); 
 
-    std::vector<ValidationResult> validate(int element);
+    std::vector<ValidationResult> validate(std::uint64_t element);
 };
 
 #endif // SKETCHMANAGER_HPP

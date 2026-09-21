@@ -7,11 +7,11 @@
 // epsilon is the desired error rate
 MisraGries::MisraGries(float epsilon) : k(std::ceil(1/epsilon)) {}
 
-int MisraGries::getK() const {
+std::size_t MisraGries::getK() const {
     return k;
 }
 
-void MisraGries::insert(int element) {
+void MisraGries::insert(std::uint64_t element) {
     //! unoptimized implementation, as in the theory
 
     // MisraGries::printState();
@@ -42,7 +42,7 @@ void MisraGries::insert(int element) {
     }
 }
 
-int MisraGries::estimate(int element) {
+std::uint64_t MisraGries::estimate(std::uint64_t element) {
     for (const auto& pair : table) {
         if (pair.first == element) {
             return pair.second;

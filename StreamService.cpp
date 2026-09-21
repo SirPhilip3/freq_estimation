@@ -152,7 +152,7 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
                         << simdjson::error_message(error) << '\n';
                 continue;
             }
-            sketchManager.insert(static_cast<int>(station));
+            sketchManager.insert(static_cast<std::uint64_t>(station));
         }
 
         const auto insertion_end = Clock::now();

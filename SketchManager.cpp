@@ -25,7 +25,7 @@ void SketchManager::enableCountSketch() {
     }
 }
 
-void SketchManager::insert(int element) {
+void SketchManager::insert(std::uint64_t element) {
     std::unique_lock lock(mtx); // Lock for thread safety
 
     ++this->exact_counts[element]; // Update exact count for validation
@@ -35,19 +35,19 @@ void SketchManager::insert(int element) {
     if (count_sketch) count_sketch->insert(element);
 }
 
-void SketchManager::estimate(int element) {
+void SketchManager::estimate(std::uint64_t element) {
     std::shared_lock lock(mtx); // Shared lock for thread safety
     
     if (misra_gries) {
-        int estimate = misra_gries->estimate(element);
+        std::uint64_t estimate = misra_gries->estimate(element);
         std::cout << "Misra-Gries estimate for " << element << ": " << estimate << std::endl;
     }
     if (count_min) {
-        int estimate = count_min->estimate(element);
+        std::uint64_t estimate = count_min->estimate(element);
         std::cout << "CountMin estimate for " << element << ": " << estimate << std::endl;
     }
     if (count_sketch) {
-        int estimate = count_sketch->estimate(element);
+        std::int64_t estimate = count_sketch->estimate(element);
         std::cout << "CountSketch estimate for " << element << ": " << estimate << std::endl;
     }
 }
@@ -69,7 +69,7 @@ void SketchManager::printState() {
     }
 }
 
-std::vector<ValidationResult> SketchManager::validate(int element) {
+std::vector<ValidationResult> SketchManager::validate(std::uint64_t element) {
     std::shared_lock lock(mtx); // Shared lock for thread safety
 
     std::vector<ValidationResult> results;
@@ -80,7 +80,7 @@ std::vector<ValidationResult> SketchManager::validate(int element) {
         result.element = element;
         result.exact_count = this->exact_counts[element];
         result.sketch_estimate = misra_gries->estimate(element);
-        result.error = static_cast<int>(result.sketch_estimate - result.exact_count);
+        result.error = result.sketch_estimate - static_cast<std::int64_t>(result.exact_count);
         results.push_back(result);
     }
     if (count_min) {
@@ -89,7 +89,7 @@ std::vector<ValidationResult> SketchManager::validate(int element) {
         result.element = element;
         result.exact_count = this->exact_counts[element];
         result.sketch_estimate = count_min->estimate(element);
-        result.error = static_cast<int>(result.sketch_estimate - result.exact_count);
+        result.error = result.sketch_estimate - static_cast<std::int64_t>( result.exact_count);
         results.push_back(result);
     }
     if (count_sketch) {
@@ -98,7 +98,7 @@ std::vector<ValidationResult> SketchManager::validate(int element) {
         result.element = element;
         result.exact_count = this->exact_counts[element];
         result.sketch_estimate = count_sketch->estimate(element);
-        result.error = static_cast<int>(result.sketch_estimate - result.exact_count);
+        result.error = result.sketch_estimate - static_cast<std::int64_t>(result.exact_count);
         results.push_back(result);
     }
 

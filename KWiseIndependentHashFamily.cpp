@@ -1,24 +1,27 @@
 #include <vector>
 #include <random>
+#include <cstdint>
 
 #include "KWiseIndependentHashFamily.hpp"
-KWiseIndependentHashFamily::KWiseIndependentHashFamily(int k): k(k) {
+KWiseIndependentHashFamily::KWiseIndependentHashFamily(std::size_t k, std::size_t outputRange): k(k), outputRange(outputRange) {
     std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dis(1, 2147483647); // should be M -> the number of elements to be hashed but i don't know it yet, so i use big prime number 
-    for (int i = 0; i <= k; ++i) {
+    std::mt19937_64 gen(rd());
+    std::uniform_int_distribution<> dis(0, prime-1); // should be M -> the number of elements to be hashed but i don't know it yet, so i use big prime number 
+    for (std::size_t i = 0; i <= k; ++i) {
         polynomialCoefficients.push_back(dis(gen));
     }
 }
 
-int KWiseIndependentHashFamily::hash(int x) const {
-    long long hashValue = 0;
-    long long powerOfX = 1; // x^0
+std::size_t KWiseIndependentHashFamily::hash(std::uint64_t x) const {
+    std::uint64_t hashValue = 0;
+    std::uint64_t powerOfX = 1; // x^0
+    std::uint64_t reducedX = x % prime; //! maybe for negative values not so good 
 
-    for (int i = 0; i <= k; ++i) {
-        hashValue += polynomialCoefficients[i] * powerOfX;
-        powerOfX *= x;
+    for (auto it = polynomialCoefficients.rbegin(); it != polynomialCoefficients.rend(); ++it) {
+        hashValue = (hashValue * reducedX + *it) % prime;
+        // hashValue += polynomialCoefficients[i] * powerOfX;
+        // powerOfX *= x;
     }
 
-    return static_cast<int>(hashValue % 2147483647); // should be M -> the number of elements to be hashed but i don't know it yet, so i use big prime number 
+    return static_cast<std::size_t>(hashValue % outputRange); // should be M -> the number of elements to be hashed but i don't know it yet, so i use big prime number 
 }
