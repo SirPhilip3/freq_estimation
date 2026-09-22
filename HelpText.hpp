@@ -29,6 +29,9 @@ inline constexpr const char* HELP_TEXT = R"(Available commands:
   estimate <element>
       Estimate the frequency of an element.
 
+  validate <element>
+      Compare sketch estimates with the exact frequency. ( if enabled )
+
   status
         Display the current status of the input stream (running or stopped).
   

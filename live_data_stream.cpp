@@ -5,7 +5,7 @@
 #include "StreamService.hpp"
 
 int main() {
-    printf("Insert the epsilon and delta values (e.g., 'epsilon 0.01' and 'delta 0.05') before selecting a sketch.\n");
+    printf("Insert the epsilon and delta values (e.g., 'epsilon 0.01' and 'delta 0.01') before selecting a sketch.\n");
 
     float epsilon, delta;
 
@@ -15,7 +15,12 @@ int main() {
     printf("delta: ");
     std::cin >> delta;
 
-    SketchManager manager(epsilon, delta, true);
+    printf("do you want to enable validation? (y/n): ");
+    char validation_choice;
+    std::cin >> validation_choice;
+    bool validation_enabled = (validation_choice == 'y' || validation_choice == 'Y');
+
+    SketchManager manager(epsilon, delta, validation_enabled);
 
     StreamService streamService(manager);
 

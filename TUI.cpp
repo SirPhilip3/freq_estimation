@@ -5,6 +5,7 @@
 // #include <functional>
 
 #include "HelpText.hpp"
+#include "HelpTextOffline.hpp"
 #include "SketchManager.hpp"
 #include "StreamService.hpp"
 #include "TUI.hpp"
@@ -15,7 +16,7 @@ TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new S
     // this->streamService = *(new StreamService(manager)); //! Create a dummy StreamService for offline mode NOT USED
     commandHandlers = {
         {"help", [](std::istringstream& args) {
-            std::cout << HELP_TEXT;
+            std::cout << HELP_TEXT_OFFLINE;
         }},
         {"exit", [](std::istringstream& args) {
             std::cout << "Exiting the program." << std::endl;
@@ -41,6 +42,11 @@ TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new S
             sketchManager.printState();
         }},
        {"validate", [this](std::istringstream& args) {
+
+            if (sketchManager.validation_enabled == false) {
+                std::cout << "Validation is not enabled. Please enable validation to use this command." << std::endl;
+                return;
+            }
             // Handle the validate command
             std::uint64_t element;
             if (args >> element) {
@@ -98,6 +104,8 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
                     sketchManager.enableMisraGries();
                 } else if (sketchId == "cm") {
                     sketchManager.enableCountMin();
+                } else if (sketchId == "cmu") {
+                    sketchManager.enableCountMinCU();
                 } else if (sketchId == "cs") {
                     sketchManager.enableCountSketch();
                 } else {
@@ -132,6 +140,12 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
         }},
         {"validate", [this](std::istringstream& args) {
             // Handle the validate command
+
+            if (sketchManager.validation_enabled == false) {
+                std::cout << "Validation is not enabled. Please enable validation to use this command." << std::endl;
+                return;
+            }
+
             std::uint64_t element;
             if (args >> element) {
                 std::cout << "Validating frequency of element: " << element << std::endl;

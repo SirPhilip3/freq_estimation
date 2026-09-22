@@ -1,4 +1,8 @@
 #include <iostream>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
 
 #include "TUI.hpp"
 #include "SketchManager.hpp"
@@ -7,14 +11,63 @@
 
 int main() {
 
-    float epsilon = 0.0001, delta = 0.0001; //! standard values for offline mode
+    float epsilon = 0.0001f;
+    float delta = 0.0001f;
+    bool validation_enabled = true;  //! fallbacks
+    std::vector<std::string> enabled_sketches;
 
-    SketchManager manager(epsilon, delta, true);
-    manager.enableMisraGries();
-    manager.enableCountMin();
-    manager.enableCountSketch();
+    // setup txt formate : 
+    // first line: epsilon
+    // second line: delta
+    // third line: validation_enabled (1 or 0)
+    // fourth line: sketches to enable (ms,cm,cmu,cs) separated by , no spaces
+    //todo fifth line: input stream (stdin or file path) NOT IMPLEMENTED YET MAYBE TO IMPLEMENT LATER
 
-    OfflineStreamService dataStream(manager, false);
+    std::ifstream config_file("offline_data_sketch_setup.txt");
+
+    if (config_file.is_open()) {
+        std::string line;
+        std::getline(config_file, line);
+        epsilon = std::stof(line);
+
+        std::getline(config_file, line);
+        delta = std::stof(line);
+
+        std::getline(config_file, line);
+        if (line == "1"){
+            validation_enabled = true;
+        } else if (line == "0") {
+            validation_enabled = false;
+        } else {
+            std::cerr << "Invalid value for validation_enabled in config file. Using default (true)." << std::endl;
+        }
+
+        std::getline(config_file, line);
+        std::istringstream sketch_stream(line);
+        std::string sketch_id;
+        while (std::getline(sketch_stream, sketch_id, ',')) {
+            enabled_sketches.push_back(sketch_id);
+        }
+    } else {
+        std::cerr << "Could not open configuration file. Using default settings.\n";
+    }
+
+    SketchManager manager(epsilon, delta, validation_enabled);
+    for (const auto& sketch_id : enabled_sketches) {
+        if (sketch_id == "ms") {
+            manager.enableMisraGries();
+        } else if (sketch_id == "cm") {
+            manager.enableCountMin();
+        } else if (sketch_id == "cmu") {
+            manager.enableCountMinCU();
+        } else if (sketch_id == "cs") {
+            manager.enableCountSketch();
+        } else {
+            std::cerr << "Unknown sketch ID in config: " << sketch_id << '\n';
+        }
+    }
+
+    OfflineStreamService dataStream(manager, false); // false indicates that we are not reading from a file, but from stdin
     printf("Streaming data from stdin...\n");
     auto start = std::chrono::high_resolution_clock::now();
     dataStream.run(std::cin);

@@ -4,21 +4,34 @@
 #include "KWiseIndependentHashFamily.hpp"
 #include "CountMin.hpp"
 
-CountMin::CountMin(float epsilon, float delta) {
+CountMin::CountMin(float epsilon, float delta, const bool conservativeUpdate) : conservativeUpdate(conservativeUpdate) {
     s = std::ceil(2/epsilon);
     t = std::ceil(std::log(1/delta));
     table.resize(t, std::vector<std::uint64_t>(s, 0));
     for (std::size_t i = 0; i < t; ++i) {
-        hashFunctions.emplace_back(1, s); // Create a new KWiseIndependentHashFamily with k=1
+        hashFunctions.emplace_back(1, s); // Create a new KWiseIndependentHashFamily with k=1 crea 2-wise independent hash functions
         // hashFunctions[i].printState(); // Print the state of each hash function
     }
-    // hashFunctions.resize(t, UniversalHash(s));
 }
 
 void CountMin::insert(std::uint64_t element) {
+    std::vector<std::size_t> indices(t);
+    std::uint64_t minimum = std::numeric_limits<std::uint64_t>::max();
+
     for (std::size_t i = 0; i < t; ++i) {
-        std::size_t index = hashFunctions[i].hash(element);
-        table[i][index]++;
+        indices[i] = hashFunctions[i].hash(element); // Compute the index for each hash function 
+        minimum = std::min(minimum, table[i][indices[i]]); // compute the minimum value across all hash functions for the given element
+    }
+
+    for (std::size_t i = 0; i < t; ++i) { // iterate over each hash function, or each row of the table
+        // std::size_t index = hashFunctions[i].hash(element);
+        if (conservativeUpdate) {
+            if (table[i][indices[i]] == minimum) {
+                ++table[i][indices[i]];
+            }
+        } else {
+            table[i][indices[i]]++;
+        }
     }
 }
 
@@ -46,3 +59,5 @@ void CountMin::printState() const {
         printf("\n");
     }
 };
+
+//! maybe range queries here 
