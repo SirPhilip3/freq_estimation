@@ -35,6 +35,10 @@ void OfflineStreamService::run(std::istream& in) {
         if (line_number % 10000 == 0) {
             printf("Processed line: %zu\n", line_number);
         }
+
+        // if (line_number > 1000000) {
+        //     break; //! Limit to 1 million lines for testing
+        // }
         // printf("Processed line: %zu\n", line_number);
     }
 }

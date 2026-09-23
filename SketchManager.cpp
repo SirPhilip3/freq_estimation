@@ -35,8 +35,10 @@ void SketchManager::enableCountSketch() {
 
 void SketchManager::insert(std::uint64_t element) {
     std::unique_lock lock(mtx); // Lock for thread safety
-
-    ++this->exact_counts[element]; // Update exact count for validation
+    
+    if (validation_enabled) {
+        ++this->exact_counts[element]; // Update exact count for validation
+    }
 
     if (misra_gries) misra_gries->insert(element);
     if (count_min) count_min->insert(element);

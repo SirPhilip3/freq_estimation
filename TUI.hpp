@@ -17,9 +17,15 @@ private:
     std::unordered_map<std::string, CommandHandler> commandHandlers; // map of command handlers
 
     StreamService& streamService; // reference to the StreamService
+    bool isOfflineMode; 
 public:
+    bool running = true; // Flag to control the main loop
     TUI(SketchManager& manager); //! usato solo se voglio usare la TUI con lo stream offline
     TUI(SketchManager& manager, StreamService& service);
+
+    // destructor to clean up resources only 
+    ~TUI();
+
     void run();
 };
 #endif // TUI_HPP

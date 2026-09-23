@@ -29,15 +29,19 @@ int main() {
         std::string line;
         std::getline(config_file, line);
         epsilon = std::stof(line);
+        printf("Epsilon set to: %f\n", epsilon);
 
         std::getline(config_file, line);
         delta = std::stof(line);
+        printf("Delta set to: %f\n", delta);
 
         std::getline(config_file, line);
         if (line == "1"){
             validation_enabled = true;
+            printf("Validation enabled.\n");
         } else if (line == "0") {
             validation_enabled = false;
+            printf("Validation disabled.\n");
         } else {
             std::cerr << "Invalid value for validation_enabled in config file. Using default (true)." << std::endl;
         }
@@ -47,6 +51,7 @@ int main() {
         std::string sketch_id;
         while (std::getline(sketch_stream, sketch_id, ',')) {
             enabled_sketches.push_back(sketch_id);
+            printf("Enabled sketch: %s\n", sketch_id.c_str());
         }
     } else {
         std::cerr << "Could not open configuration file. Using default settings.\n";
@@ -70,6 +75,7 @@ int main() {
     OfflineStreamService dataStream(manager, false); // false indicates that we are not reading from a file, but from stdin
     printf("Streaming data from stdin...\n");
     auto start = std::chrono::high_resolution_clock::now();
+    //! maybe do it threaded to avoid blocking the TUI, but for now it's fine
     dataStream.run(std::cin);
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end - start;
@@ -84,6 +90,8 @@ int main() {
 
     TUI tui(manager);
     tui.run();
+
+    std::fflush(stdout);
 
     return 0;
 }   

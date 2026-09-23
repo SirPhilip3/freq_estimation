@@ -12,19 +12,27 @@
 
 #include <cstdint>
 
-TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new StreamService(manager))) { // Create a dummy StreamService for offline mode
+TUI::~TUI(){ //! only in offline to cleanup the manually created fake service since i need the reference for it to be instantiated even if not used for the compiler
+    if(isOfflineMode) {
+        delete &streamService;
+    }
+}
+
+TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new StreamService(manager))), isOfflineMode(true) { // Create a dummy StreamService for offline mode
     // this->streamService = *(new StreamService(manager)); //! Create a dummy StreamService for offline mode NOT USED
     commandHandlers = {
         {"help", [](std::istringstream& args) {
             std::cout << HELP_TEXT_OFFLINE;
         }},
-        {"exit", [](std::istringstream& args) {
+        {"exit", [this](std::istringstream& args) {
             std::cout << "Exiting the program." << std::endl;
-            exit(0);
+            this->running = false;
+            return;
         }},
-        {"quit", [](std::istringstream& args) {
+        {"quit", [this](std::istringstream& args) {
             std::cout << "Exiting the program." << std::endl;
-            exit(0);
+            this->running = false;
+            return;
         }},
         {"estimate", [this](std::istringstream& args) {
             // Handle the estimate command
@@ -67,18 +75,18 @@ TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new S
     };
 }
 
-TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager), streamService(service) {
+TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager), streamService(service), isOfflineMode(false) {
     commandHandlers = {
         {"help", [](std::istringstream& args) {
             std::cout << HELP_TEXT;
         }},
-        {"exit", [](std::istringstream& args) {
+        {"exit", [this](std::istringstream& args) {
             std::cout << "Exiting the program." << std::endl;
-            exit(0);
+            this->running = false;
         }},
-        {"quit", [](std::istringstream& args) {
+        {"quit", [this](std::istringstream& args) {
             std::cout << "Exiting the program." << std::endl;
-            exit(0);
+            this->running = false;
         }},
         {"start", [this](std::istringstream& args) {
             int seconds;
@@ -169,7 +177,8 @@ void TUI::run() {
     printf("Enter command (type 'help' for available commands): \n");
 
     std::string line;
-    while (printf("> ") && std::getline(std::cin, line))
+    
+    while (this->running && printf("> ") && std::getline(std::cin, line))
     {
         std::istringstream input(line);
 
