@@ -2,10 +2,11 @@
 #define COUNTSKETCH_HPP
 
 #include <cstdint>
+#include "Sketch.hpp"
 
 #include "KWiseIndependentHashFamily.hpp"
 
-class CountSketch
+class CountSketch : public Sketch
 {
 private:
     
@@ -19,8 +20,8 @@ private:
     std::size_t bucket(std::size_t row, std::uint64_t x) const;
 public:
     CountSketch(float error, float delta);
-    void insert(std::uint64_t x);
-    std::int64_t estimate(std::uint64_t y) const; // given an element returns an estimate of its frequency
+    void insert(std::uint64_t x) override;
+    std::int64_t estimate(std::uint64_t y) override; //! given an element returns an estimate of its frequency, can return negative values
 
     void printState() const;
 };

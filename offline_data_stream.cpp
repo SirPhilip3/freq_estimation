@@ -21,7 +21,7 @@ int main() {
     // second line: delta
     // third line: validation_enabled (1 or 0)
     // fourth line: sketches to enable (ms,cm,cmu,cs) separated by , no spaces
-    //todo fifth line: input stream (stdin or file path) NOT IMPLEMENTED YET MAYBE TO IMPLEMENT LATER
+    // todo fifth line: input stream (stdin or file path) NOT IMPLEMENTED YET MAYBE TO IMPLEMENT LATER
 
     std::ifstream config_file("offline_data_sketch_setup.txt");
 
@@ -83,6 +83,8 @@ int main() {
     
     if (std::freopen("/dev/tty", "r", stdin) == nullptr) {
         std::cerr << "Could not reopen terminal input\n";
+        std::cin.clear();
+        std::fflush(stdout);
         return 1;
     }
     

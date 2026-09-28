@@ -3,17 +3,19 @@
 
 #include <vector>
 #include <cstdint>
+#include "Sketch.hpp"
 
 
-class MisraGries {
+class MisraGries : public Sketch
+{
 private:
     std::vector<std::pair<std::uint64_t, std::uint64_t>> table;
     std::size_t k;
 
 public:
     explicit MisraGries(float epsilon);
-    void insert(std::uint64_t element);
-    std::uint64_t estimate(std::uint64_t element);
+    void insert(std::uint64_t element) override;
+    std::int64_t estimate(std::uint64_t element) override; //! should be uint64_t
     void printState();
     std::size_t getK() const;
 };

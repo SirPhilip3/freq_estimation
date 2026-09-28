@@ -5,8 +5,9 @@
 #include <cstdint>
 // #include "UniversalHash.hpp"
 #include "KWiseIndependentHashFamily.hpp"
+#include "Sketch.hpp"
 
-class CountMin
+class CountMin : public Sketch
 {
 private:
     std::size_t t, s;
@@ -17,8 +18,8 @@ private:
 public:
     CountMin(float epsilon, float delta, bool conservativeUpdate = false);
     // CountMin(int t, int s);
-    void insert(std::uint64_t element);
-    std::uint64_t estimate(std::uint64_t element);
+    void insert(std::uint64_t element) override;
+    std::int64_t estimate(std::uint64_t element) override; //! should be uint64_t
 
     void printState() const;
     std::size_t getT() const { return t; }

@@ -26,9 +26,11 @@ void OfflineStreamService::run(std::istream& in) {
         std::stringstream ss(line);
         std::string field;
 
-        std::getline(ss, field, ','); // Flow ID
-        std::getline(ss, field, ','); // Src IP
+        std::getline(ss, field, ','); // Row num
+        std::getline(ss, field, ','); // flow id
+        std::getline(ss, field, ','); // src ip
 
+        // printf("Src IP: %s\n", field.c_str());
         std::uint32_t key = ipv4_to_uint32(field);
         sketchManager.insert(key);
         // printf("Inserted key: %u\n", key);
@@ -36,9 +38,10 @@ void OfflineStreamService::run(std::istream& in) {
             printf("Processed line: %zu\n", line_number);
         }
 
-        // if (line_number > 1000000) {
+        // if (line_number > 10000) {
         //     break; //! Limit to 1 million lines for testing
         // }
         // printf("Processed line: %zu\n", line_number);
     }
+    printf("integer conversion for ip : 172.31.69.25 %u\n", ipv4_to_uint32("172.31.69.25"));
 }

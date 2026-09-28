@@ -35,13 +35,13 @@ void CountMin::insert(std::uint64_t element) {
     }
 }
 
-std::uint64_t CountMin::estimate(std::uint64_t element) {
+std::int64_t CountMin::estimate(std::uint64_t element) {
     std::uint64_t min_val = std::numeric_limits<std::uint64_t>::max();
     for (std::size_t i = 0; i < t; ++i) {
         std::size_t index = hashFunctions[i].hash(element);
         min_val = std::min(min_val, table[i][index]);
     }
-    return min_val;
+    return static_cast<std::int64_t>(min_val);
 }
 
 void CountMin::printState() const {

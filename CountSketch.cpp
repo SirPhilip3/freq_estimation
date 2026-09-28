@@ -39,7 +39,7 @@ void CountSketch::insert(std::uint64_t x) {
     }
 }
 
-std::int64_t CountSketch::estimate(std::uint64_t y) const {
+std::int64_t CountSketch::estimate(std::uint64_t y) {
     std::vector<std::int64_t> estimates(t);
     for (std::size_t i = 0; i < t; ++i) {
         std::size_t bucketIndex = bucket(i, y);

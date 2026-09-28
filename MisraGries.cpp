@@ -42,7 +42,7 @@ void MisraGries::insert(std::uint64_t element) {
     }
 }
 
-std::uint64_t MisraGries::estimate(std::uint64_t element) {
+std::int64_t MisraGries::estimate(std::uint64_t element) { //! should be uint64_t
     for (const auto& pair : table) {
         if (pair.first == element) {
             return pair.second;
