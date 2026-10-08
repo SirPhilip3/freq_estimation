@@ -9,7 +9,7 @@ CountMin::CountMin(float epsilon, float delta, const bool conservativeUpdate) : 
     t = std::ceil(std::log(1/delta));
     table.resize(t, std::vector<std::uint64_t>(s, 0));
     for (std::size_t i = 0; i < t; ++i) {
-        hashFunctions.emplace_back(1, s); // Create a new KWiseIndependentHashFamily with k=1 crea 2-wise independent hash functions
+        hashFunctions.emplace_back(1, s, 242 + i); // Create a new KWiseIndependentHashFamily with k=1 crea 2-wise independent hash functions
         // hashFunctions[i].printState(); // Print the state of each hash function
     }
 }
@@ -20,7 +20,11 @@ void CountMin::insert(std::uint64_t element) {
 
     for (std::size_t i = 0; i < t; ++i) {
         indices[i] = hashFunctions[i].hash(element); // Compute the index for each hash function 
-        minimum = std::min(minimum, table[i][indices[i]]); // compute the minimum value across all hash functions for the given element
+        
+        if ( conservativeUpdate ) {
+            minimum = std::min(minimum, table[i][indices[i]]); // compute the minimum value across all hash functions for the given element
+        }
+        // minimum = std::min(minimum, table[i][indices[i]]); // compute the minimum value across all hash functions for the given element
     }
 
     for (std::size_t i = 0; i < t; ++i) { // iterate over each hash function, or each row of the table

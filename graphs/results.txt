@@ -1,0 +1,37 @@
+./benchmark < graphs/uniform_100k.csv 
+Misra-Gries: Insertion Time (ms): 79876.439, MAE: 99.980, RMSE: 100.476, Max AE: 147, Estimation Time (ms): 272.469
+Count-Min: Insertion Time (ms): 6929.614, MAE: 2013.799, RMSE: 2030.512, Max AE: 2539, Estimation Time (ms): 48.784
+Count-Min (Conservative): Insertion Time (ms): 7511.088, MAE: 792.716, RMSE: 792.779, Max AE: 832, Estimation Time (ms): 54.592
+Count-Sketch: Insertion Time (ms): 43657.678, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 1282.687
+
+./benchmark < graphs/heavy90.csv 
+Misra-Gries: Insertion Time (ms): 7540.376, MAE: 10.001, RMSE: 10.605, Max AE: 500, Estimation Time (ms): 71.923
+Count-Min: Insertion Time (ms): 6803.393, MAE: 197.182, RMSE: 198.878, Max AE: 263, Estimation Time (ms): 48.916
+Count-Min (Conservative): Insertion Time (ms): 7552.704, MAE: 78.855, RMSE: 78.920, Max AE: 89, Estimation Time (ms): 48.966
+Count-Sketch: Insertion Time (ms): 20769.890, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 496.925
+
+./benchmark < graphs/zipf.csv 
+Misra-Gries: Insertion Time (ms): 2600.960, MAE: 8.270, RMSE: 30.262, Max AE: 221, Estimation Time (ms): 87.284
+Count-Min: Insertion Time (ms): 6864.432, MAE: 20.226, RMSE: 22.095, Max AE: 122, Estimation Time (ms): 26.902
+Count-Min (Conservative): Insertion Time (ms): 7499.018, MAE: 10.508, RMSE: 11.244, Max AE: 51, Estimation Time (ms): 26.588
+Count-Sketch: Insertion Time (ms): 17552.617, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 271.671
+
+./benchmark < graphs/heavy50.csv
+Misra-Gries: Insertion Time (ms): 37114.994, MAE: 50.020, RMSE: 51.112, Max AE: 2501, Estimation Time (ms): 71.112
+Count-Min: Insertion Time (ms): 7118.716, MAE: 1004.296, RMSE: 1012.670, Max AE: 1275, Estimation Time (ms): 69.871
+Count-Min (Conservative): Insertion Time (ms): 8031.992, MAE: 396.254, RMSE: 396.319, Max AE: 427, Estimation Time (ms): 47.447
+Count-Sketch: Insertion Time (ms): 28102.325, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 402.772
+
+./benchmark < graphs/uniform_500k.csv 
+started readingRead keys from input stream
+Misra-Gries: Insertion Time (ms): 77753.376, MAE: 19.996, RMSE: 20.489, Max AE: 44, Estimation Time (ms): 1423.431
+Count-Min: Insertion Time (ms): 6978.650, MAE: 2368.997, RMSE: 2369.442, Max AE: 2541, Estimation Time (ms): 278.459
+Count-Min (Conservative): Insertion Time (ms): 7192.329, MAE: 871.377, RMSE: 871.389, Max AE: 890, Estimation Time (ms): 251.898
+Count-Sketch: Insertion Time (ms): 37242.465, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 1908.276
+
+./benchmark < graphs/bimodal.csv 
+started readingRead keys from input stream
+Misra-Gries: Insertion Time (ms): 77264.343, MAE: 99.981, RMSE: 284.922, Max AE: 1056, Estimation Time (ms): 261.234
+Count-Min: Insertion Time (ms): 6978.274, MAE: 521.458, RMSE: 748.705, Max AE: 2955, Estimation Time (ms): 47.846
+Count-Min (Conservative): Insertion Time (ms): 7185.602, MAE: 273.164, RMSE: 379.915, Max AE: 958, Estimation Time (ms): 50.325
+Count-Sketch: Insertion Time (ms): 37673.529, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 424.473

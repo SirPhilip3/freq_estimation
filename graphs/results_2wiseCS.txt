@@ -1,0 +1,60 @@
+/home/filippo/freq_estimation/benchmark < graphs/bimodal.csv
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 1056, allowed: 5000.000
+Count-Min bound violations: 0, max overestimate: 2955, allowed: 5000.000
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 45.059
+Misra-Gries: Insertion Time (ms): 85695.996, MAE: 99.981, RMSE: 284.922, Max AE: 1056, Estimation Time (ms): 346.023
+Count-Min: Insertion Time (ms): 8031.592, MAE: 521.458, RMSE: 748.705, Max AE: 2955, Estimation Time (ms): 53.292
+Count-Min (Conservative): Insertion Time (ms): 8584.519, MAE: 273.164, RMSE: 379.915, Max AE: 958, Estimation Time (ms): 64.805
+Count-Sketch: Insertion Time (ms): 40654.082, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 333.035
+
+/home/filippo/freq_estimation/benchmark < graphs/heavy50.csv
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2501, allowed: 5000.000
+Count-Min bound violations: 0, max overestimate: 1275, allowed: 5000.000
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 2500.013
+Misra-Gries: Insertion Time (ms): 43948.835, MAE: 50.020, RMSE: 51.112, Max AE: 2501, Estimation Time (ms): 83.847
+Count-Min: Insertion Time (ms): 7375.670, MAE: 1004.296, RMSE: 1012.670, Max AE: 1275, Estimation Time (ms): 52.729
+Count-Min (Conservative): Insertion Time (ms): 7742.005, MAE: 396.254, RMSE: 396.319, Max AE: 427, Estimation Time (ms): 47.675
+Count-Sketch: Insertion Time (ms): 19102.572, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 319.622
+
+/home/filippo/freq_estimation/benchmark < graphs/heavy90.csv
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 500, allowed: 5000.000
+Count-Min bound violations: 0, max overestimate: 263, allowed: 5000.000
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 4500.001
+Misra-Gries: Insertion Time (ms): 7561.194, MAE: 10.001, RMSE: 10.605, Max AE: 500, Estimation Time (ms): 74.373
+Count-Min: Insertion Time (ms): 6943.275, MAE: 197.182, RMSE: 198.878, Max AE: 263, Estimation Time (ms): 50.827
+Count-Min (Conservative): Insertion Time (ms): 7721.668, MAE: 78.855, RMSE: 78.920, Max AE: 89, Estimation Time (ms): 47.589
+Count-Sketch: Insertion Time (ms): 10809.303, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 284.951
+
+/home/filippo/freq_estimation/benchmark < graphs/uniform_100k.csv
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 5000.000
+Count-Min bound violations: 0, max overestimate: 2539, allowed: 5000.000
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 15.890
+Misra-Gries: Insertion Time (ms): 77085.306, MAE: 99.980, RMSE: 100.476, Max AE: 147, Estimation Time (ms): 281.094
+Count-Min: Insertion Time (ms): 6982.949, MAE: 2013.799, RMSE: 2030.512, Max AE: 2539, Estimation Time (ms): 51.614
+Count-Min (Conservative): Insertion Time (ms): 7419.353, MAE: 792.716, RMSE: 792.779, Max AE: 832, Estimation Time (ms): 49.343
+Count-Sketch: Insertion Time (ms): 28226.111, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 309.321
+
+/home/filippo/freq_estimation/benchmark < graphs/uniform_500k.csv
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 5000.000
+Count-Min bound violations: 0, max overestimate: 2541, allowed: 5000.000
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 7.245
+Misra-Gries: Insertion Time (ms): 78298.159, MAE: 19.996, RMSE: 20.489, Max AE: 44, Estimation Time (ms): 1370.133
+Count-Min: Insertion Time (ms): 7231.819, MAE: 2368.997, RMSE: 2369.442, Max AE: 2541, Estimation Time (ms): 271.447
+Count-Min (Conservative): Insertion Time (ms): 7486.558, MAE: 871.377, RMSE: 871.389, Max AE: 890, Estimation Time (ms): 259.567
+Count-Sketch: Insertion Time (ms): 27918.186, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 1483.903
+
+/home/filippo/freq_estimation/benchmark < graphs/zipf.csv
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 221, allowed: 5000.000
+Count-Min bound violations: 0, max overestimate: 122, allowed: 5000.000
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 2098.505
+Misra-Gries: Insertion Time (ms): 2634.739, MAE: 8.270, RMSE: 30.262, Max AE: 221, Estimation Time (ms): 86.354
+Count-Min: Insertion Time (ms): 7128.546, MAE: 20.226, RMSE: 22.095, Max AE: 122, Estimation Time (ms): 28.276
+Count-Min (Conservative): Insertion Time (ms): 7574.902, MAE: 10.508, RMSE: 11.244, Max AE: 51, Estimation Time (ms): 27.050
+Count-Sketch: Insertion Time (ms): 10820.362, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 171.521
+

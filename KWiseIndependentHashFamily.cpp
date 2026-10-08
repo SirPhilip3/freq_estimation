@@ -3,9 +3,10 @@
 #include <cstdint>
 
 #include "KWiseIndependentHashFamily.hpp"
-KWiseIndependentHashFamily::KWiseIndependentHashFamily(std::size_t k, std::size_t outputRange): k(k), outputRange(outputRange) {
-    std::random_device rd;
-    std::mt19937_64 gen(rd());
+KWiseIndependentHashFamily::KWiseIndependentHashFamily(std::size_t k, std::size_t outputRange, int seed): k(k), outputRange(outputRange) {
+    // std::random_device rd;
+    //! set seed to 42 for reproducibility
+    std::mt19937_64 gen(seed); 
     std::uniform_int_distribution<> dis(0, prime-1); // should be M -> the number of elements to be hashed but i don't know it yet, so i use big prime number 
     for (std::size_t i = 0; i <= k; ++i) {
         polynomialCoefficients.push_back(dis(gen));

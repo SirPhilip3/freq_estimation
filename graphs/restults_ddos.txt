@@ -1,0 +1,9 @@
+unzip -p final_dataset.csv.zip | ./benchmark
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 590, allowed: 6397.314
+Count-Min bound violations: 0, max overestimate: 397, allowed: 6397.314
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 1366.577
+Misra-Gries: Insertion Time (ms): 8120.025, MAE: 32.100, RMSE: 102.048, Max AE: 590, Estimation Time (ms): 61.729
+Count-Min: Insertion Time (ms): 10698.063, MAE: 42.630, RMSE: 50.933, Max AE: 397, Estimation Time (ms): 20.100
+Count-Min (Conservative): Insertion Time (ms): 10701.652, MAE: 18.980, RMSE: 23.012, Max AE: 225, Estimation Time (ms): 19.060
+Count-Sketch: Insertion Time (ms): 35940.502, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 181.825

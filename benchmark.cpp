@@ -24,6 +24,111 @@
 // fourth line: sketches to enable (ms,cm,cmu,cs) separated by , no spaces
 //todo fifth line: input stream (stdin or file path) NOT IMPLEMENTED YET MAYBE TO IMPLEMENT LATER
 
+struct CountMinBoundMetrics {
+    std::size_t violations = 0;
+    std::int64_t maximum_overestimate = 0;
+    double allowed_error = 0.0;
+};
+
+CountMinBoundMetrics check_count_min_bounds(
+    CountMin& sketch,
+    const std::unordered_map<std::uint64_t, std::uint64_t>& exact_counts,
+    std::size_t total_items,
+    double epsilon
+) {
+    CountMinBoundMetrics metrics;
+    metrics.allowed_error = epsilon * static_cast<double>(total_items);
+
+    for (const auto& [key, exact_count] : exact_counts) {
+        const auto estimate = sketch.estimate(key);
+        const auto error =
+            estimate - static_cast<std::int64_t>(exact_count);
+
+        // Count-Min should never underestimate.
+        // Its additive error should be at most epsilon * N.
+        if (estimate < static_cast<std::int64_t>(exact_count) ||
+            static_cast<double>(error) > metrics.allowed_error) {
+            ++metrics.violations;
+        }
+
+        metrics.maximum_overestimate =
+            std::max(metrics.maximum_overestimate, error);
+    }
+
+    return metrics;
+}
+
+struct MisraGriesBoundMetrics {
+    std::size_t violations = 0;
+    std::int64_t maximum_underestimate = 0;
+    double allowed_error = 0.0;
+};
+
+MisraGriesBoundMetrics check_misra_gries_bounds(
+    MisraGries& sketch,
+    const std::unordered_map<std::uint64_t, std::uint64_t>& exact_counts,
+    std::size_t total_items,
+    double epsilon
+) {
+    MisraGriesBoundMetrics metrics;
+    metrics.allowed_error = epsilon * static_cast<double>(total_items);
+
+    for (const auto& [key, exact_count] : exact_counts) {
+        const auto estimate = sketch.estimate(key);
+        const auto error =
+            static_cast<std::int64_t>(exact_count) - estimate;
+
+        if (estimate > static_cast<std::int64_t>(exact_count) ||
+            static_cast<double>(error) > metrics.allowed_error) {
+            ++metrics.violations;
+        }
+
+        metrics.maximum_underestimate =
+            std::max(metrics.maximum_underestimate, error);
+    }
+
+    return metrics;
+}
+
+struct CountSketchBoundMetrics {
+    std::size_t violations = 0;
+    std::int64_t maximum_absolute_error = 0;
+    double allowed_error = 0.0;
+};
+
+CountSketchBoundMetrics check_count_sketch_bounds(
+    CountSketch& sketch,
+    const std::unordered_map<std::uint64_t, std::uint64_t>& exact_counts,
+    double epsilon
+) {
+    CountSketchBoundMetrics metrics;
+
+    double frequency_l2_squared = 0.0;
+    for (const auto& [key, count] : exact_counts) {
+        frequency_l2_squared +=
+            static_cast<double>(count) * static_cast<double>(count);
+    }
+
+    metrics.allowed_error =
+        epsilon * std::sqrt(frequency_l2_squared);
+
+    for (const auto& [key, exact_count] : exact_counts) {
+        const auto estimate = sketch.estimate(key);
+        const auto error = std::abs(
+            estimate - static_cast<std::int64_t>(exact_count)
+        );
+
+        if (static_cast<double>(error) > metrics.allowed_error) {
+            ++metrics.violations;
+        }
+
+        metrics.maximum_absolute_error =
+            std::max(metrics.maximum_absolute_error, error);
+    }
+
+    return metrics;
+}
+
 struct ErrorMetrics {
     double mae = 0.0;
     double rmse = 0.0;
@@ -143,8 +248,8 @@ ErrorMetrics calculate_errors(
 
 int main() {
 
-    float epsilon = 0.0001f;
-    float delta = 0.0001f;
+    float epsilon = 0.0005f;
+    float delta = 0.0005f;
     bool validation_enabled = false; 
 
     printf("started reading");
@@ -158,11 +263,39 @@ int main() {
     MisraGries misra_gries(epsilon);
     auto insertion_time_ms_ms = measure_insertion_ms(misra_gries, keys);
     ErrorMetrics metrics_ms = calculate_errors(misra_gries, exact_counts);
+
+    const auto mg_bounds = check_misra_gries_bounds(
+        misra_gries,
+        exact_counts,
+        keys.size(),
+        epsilon
+    );
+
+    printf(
+        "Misra-Gries bound violations: %zu, max underestimate: %lld, allowed: %.3f\n",
+        mg_bounds.violations,
+        static_cast<long long>(mg_bounds.maximum_underestimate),
+        mg_bounds.allowed_error
+    );
     
     //! CM
     CountMin count_min(epsilon, delta);
     auto insertion_time_ms_cm = measure_insertion_ms(count_min, keys);
     ErrorMetrics metrics_cm = calculate_errors(count_min, exact_counts);
+
+    const auto bounds = check_count_min_bounds(
+        count_min,
+        exact_counts,
+        keys.size(),
+        epsilon
+    );
+
+    printf(
+        "Count-Min bound violations: %zu, max overestimate: %lld, allowed: %.3f\n",
+        bounds.violations,
+        static_cast<long long>(bounds.maximum_overestimate),
+        bounds.allowed_error
+    );
 
     //! CMU
     CountMin count_min_conservative(epsilon, delta, true);
@@ -174,6 +307,19 @@ int main() {
     //! ho cambiato a int64 tutti gli uint64_t in return, perche countsketch puo ritornare valori negativi
     auto insertion_time_ms_cs = measure_insertion_ms(count_sketch, keys);
     ErrorMetrics metrics_cs = calculate_errors(count_sketch, exact_counts);
+
+    const auto cs_bounds = check_count_sketch_bounds(
+        count_sketch,
+        exact_counts,
+        epsilon
+    );
+
+    printf(
+        "Count-Sketch bound violations: %zu, max absolute error: %lld, allowed: %.3f\n",
+        cs_bounds.violations,
+        static_cast<long long>(cs_bounds.maximum_absolute_error),
+        cs_bounds.allowed_error
+    );
 
     printf("Misra-Gries: Insertion Time (ms): %.3f, MAE: %.3f, RMSE: %.3f, Max AE: %lld, Estimation Time (ms): %.3f\n",
         insertion_time_ms_ms, metrics_ms.mae, metrics_ms.rmse, metrics_ms.maximum_absolute_error, metrics_ms.estimate_ms);
