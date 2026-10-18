@@ -1,0 +1,30 @@
+/home/filippo/freq_estimation/benchmark < graphs/bimodal.csv
+started readingRead keys from input stream
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 45.059
+Count-Sketch: Insertion Time (ms): 4610.208, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 59.580
+
+/home/filippo/freq_estimation/benchmark < graphs/heavy50.csv
+started readingRead keys from input stream
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 2500.013
+Count-Sketch: Insertion Time (ms): 3465.659, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 74.370
+
+/home/filippo/freq_estimation/benchmark < graphs/heavy90.csv
+started readingRead keys from input stream
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 4500.001
+Count-Sketch: Insertion Time (ms): 1863.494, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 99.741
+
+/home/filippo/freq_estimation/benchmark < graphs/uniform_100k.csv
+started readingRead keys from input stream
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 15.890
+Count-Sketch: Insertion Time (ms): 5030.676, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 82.709
+
+/home/filippo/freq_estimation/benchmark < graphs/uniform_500k.csv
+started readingRead keys from input stream
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 7.245
+Count-Sketch: Insertion Time (ms): 6076.186, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 425.521
+
+/home/filippo/freq_estimation/benchmark < graphs/zipf.csv
+started readingRead keys from input stream
+Count-Sketch bound violations: 0, max absolute error: 0, allowed: 2098.505
+Count-Sketch: Insertion Time (ms): 1434.534, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 44.555
+

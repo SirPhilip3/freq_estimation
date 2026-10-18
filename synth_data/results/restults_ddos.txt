@@ -7,3 +7,7 @@ Misra-Gries: Insertion Time (ms): 8120.025, MAE: 32.100, RMSE: 102.048, Max AE: 
 Count-Min: Insertion Time (ms): 10698.063, MAE: 42.630, RMSE: 50.933, Max AE: 397, Estimation Time (ms): 20.100
 Count-Min (Conservative): Insertion Time (ms): 10701.652, MAE: 18.980, RMSE: 23.012, Max AE: 225, Estimation Time (ms): 19.060
 Count-Sketch: Insertion Time (ms): 35940.502, MAE: 0.000, RMSE: 0.000, Max AE: 0, Estimation Time (ms): 181.825
+
+100M elements + 10M unique 
+Count-Sketch bound violations: 0, max absolute error: 5, allowed: 45.308
+Count-Sketch: Insertion Time (ms): 228720.777, MAE: 0.004, RMSE: 0.068, Max AE: 5, Estimation Time (ms): 17376.532

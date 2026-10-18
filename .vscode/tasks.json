@@ -6,19 +6,19 @@
             "command": "/usr/bin/g++",
             "args": [
                 "-fdiagnostics-color=always",
-                "-g3", //? for debugging
+                // "-g3", //? for debugging
                 // "-g", //? for debugging
-                "-O0", //? for debugging
+                // "-O0", //? for debugging
                 // "-O2",
-                // "-march=native", //! for speed
-                // "-flto", //! for speed
-                // "-O3", //! for speed
+                "-march=native", //! for speed
+                "-flto", //! for speed
+                "-O3", //! for speed
                 "-Wall",
                 "-Wextra",
                 "-Wpedantic",
-                "-fno-omit-frame-pointer", //? for debugging
-                "-fno-inline", //? for debugging
-                "-fno-optimize-sibling-calls", //? for debugging
+                // "-fno-omit-frame-pointer", //? for debugging
+                // "-fno-inline", //? for debugging
+                // "-fno-optimize-sibling-calls", //? for debugging
                 "MisraGries.cpp",
                 "CountMin.cpp",
                 // "UniversalHash.cpp",

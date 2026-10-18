@@ -136,6 +136,7 @@ struct ErrorMetrics {
     double estimate_ms = 0.0;
 };
 
+//! to remove if use non-IPv4 input stream
 std::uint32_t ipv4_to_uint32_(const std::string& ip) {
     std::stringstream ss(ip);
     std::string part;
@@ -151,7 +152,8 @@ std::uint32_t ipv4_to_uint32_(const std::string& ip) {
     return out;
 }
 
-std::vector<std::uint64_t> read_stream(std::istream& input) {
+//! to remove if use non-IPv4 input stream
+std::vector<std::uint64_t> read_ip_stream(std::istream& input) {
     std::vector<std::uint64_t> keys;
 
     std::string line;
@@ -166,6 +168,17 @@ std::vector<std::uint64_t> read_stream(std::istream& input) {
         std::getline(ss, field, ','); // Source IP
 
         keys.push_back(ipv4_to_uint32_(field));
+    }
+
+    return keys;
+}
+
+std::vector<std::uint64_t> read_stream(std::istream& input) {
+    std::vector<std::uint64_t> keys;
+
+    std::uint64_t key;
+    while (input >> key) {
+        keys.push_back(key);
     }
 
     return keys;
@@ -206,42 +219,73 @@ ErrorMetrics calculate_errors(
     double absolute_error_sum = 0.0;
     double squared_error_sum = 0.0;
 
-    const auto start = std::chrono::steady_clock::now();
+    // 1) Timed estimate-only pass
+    std::vector<std::int64_t> estimates;
+    estimates.resize(exact_counts.size());
 
+    std::size_t i = 0;
+    auto start = std::chrono::steady_clock::now();
     for (const auto& [key, exact_count] : exact_counts) {
-        const std::int64_t estimate = sketch.estimate(key);
+        estimates[i++] = sketch.estimate(key);
+    }
+    auto end = std::chrono::steady_clock::now();
+    metrics.estimate_ms = std::chrono::duration<double, std::milli>(end - start).count();
 
-        const std::int64_t error =
-            estimate - static_cast<std::int64_t>(exact_count);
+    // 2) Untimed error pass
+    double absolute_error_sum = 0.0;
+    double squared_error_sum = 0.0;
+    metrics.maximum_absolute_error = 0;
 
-        const std::int64_t absolute_error =
-            std::abs(error);
+    i = 0;
+    for (const auto& [key, exact_count] : exact_counts) {
+        const std::int64_t estimate = estimates[i++];
+        const std::int64_t error = estimate - static_cast<std::int64_t>(exact_count);
+        const std::int64_t abs_error = std::abs(error);
 
-        absolute_error_sum +=
-            static_cast<double>(absolute_error);
-
-        const double error_as_double =
-            static_cast<double>(error);
-
-        squared_error_sum +=
-            error_as_double * error_as_double;
-
-        metrics.maximum_absolute_error =
-            std::max(
-                metrics.maximum_absolute_error,
-                absolute_error
-            );
+        absolute_error_sum += static_cast<double>(abs_error);
+        squared_error_sum += static_cast<double>(error) * static_cast<double>(error);
+        metrics.maximum_absolute_error = std::max(metrics.maximum_absolute_error, abs_error);
     }
 
-    const auto end = std::chrono::steady_clock::now();
+    const double n = static_cast<double>(exact_counts.size());
+    metrics.mae = absolute_error_sum / n;
+    metrics.rmse = std::sqrt(squared_error_sum / n);
 
-    metrics.estimate_ms =
-        std::chrono::duration<double, std::milli>(end - start).count();
+    // const auto start = std::chrono::steady_clock::now();
 
-    const double count = static_cast<double>(exact_counts.size());
+    // for (const auto& [key, exact_count] : exact_counts) {
+    //     const std::int64_t estimate = sketch.estimate(key);
 
-    metrics.mae = absolute_error_sum / count;
-    metrics.rmse = std::sqrt(squared_error_sum / count);
+    //     const std::int64_t error =
+    //         estimate - static_cast<std::int64_t>(exact_count);
+
+    //     const std::int64_t absolute_error =
+    //         std::abs(error);
+
+    //     absolute_error_sum +=
+    //         static_cast<double>(absolute_error);
+
+    //     const double error_as_double =
+    //         static_cast<double>(error);
+
+    //     squared_error_sum +=
+    //         error_as_double * error_as_double;
+
+    //     metrics.maximum_absolute_error =
+    //         std::max(
+    //             metrics.maximum_absolute_error,
+    //             absolute_error
+    //         );
+    // }
+
+    // const auto end = std::chrono::steady_clock::now();
+
+    // metrics.estimate_ms = std::chrono::duration<double, std::milli>(end - start).count();
+
+    // const double count = static_cast<double>(exact_counts.size());
+
+    // metrics.mae = absolute_error_sum / count;
+    // metrics.rmse = std::sqrt(squared_error_sum / count);
 
     return metrics;
 }
@@ -250,7 +294,7 @@ int main() {
 
     float epsilon = 0.0005f;
     float delta = 0.0005f;
-    bool validation_enabled = false; 
+    // bool validation_enabled = false; 
 
     printf("started reading");
 
@@ -302,7 +346,7 @@ int main() {
     auto insertion_time_ms_cmu = measure_insertion_ms(count_min_conservative, keys);
     ErrorMetrics metrics_cmu = calculate_errors(count_min_conservative, exact_counts);
 
-    //! CS
+    // ! CS
     CountSketch count_sketch(epsilon, delta); //! int64 vs uint64_t in return, can return negative values
     //! ho cambiato a int64 tutti gli uint64_t in return, perche countsketch puo ritornare valori negativi
     auto insertion_time_ms_cs = measure_insertion_ms(count_sketch, keys);

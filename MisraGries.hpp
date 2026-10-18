@@ -3,13 +3,15 @@
 
 #include <vector>
 #include <cstdint>
+#include <unordered_map>
 #include "Sketch.hpp"
 
 
 class MisraGries : public Sketch
 {
 private:
-    std::vector<std::pair<std::uint64_t, std::uint64_t>> table;
+    // std::vector<std::pair<std::uint64_t, std::uint64_t>> table;
+    std::unordered_map<std::uint64_t, std::uint64_t> table;
     std::size_t k;
 
 public:
