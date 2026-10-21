@@ -56,6 +56,22 @@ std::int64_t CountSketch::estimate(std::uint64_t y) {
 }
 
 void CountSketch::printState() const {
+
+    // Estimated total memory footprint of this object
+    std::size_t tableBytes = t * b * sizeof(std::int64_t);
+    std::size_t tableOverheadBytes = sizeof(table) + t * sizeof(std::vector<std::int64_t>); // outer vector + t inner vector headers
+
+    std::size_t hashBytes = 0;
+    std::size_t hashHeap = 2 * t * 2 * sizeof(std::uint64_t); // 2 coefficients x (bucket + sign) x t rows
+    for (const auto& h : bucketHashes) hashBytes += sizeof(h) + hashHeap * sizeof(std::uint64_t);
+    for (const auto& h : signHashes)   hashBytes += sizeof(h) + hashHeap * sizeof(std::uint64_t);
+    hashBytes += sizeof(bucketHashes) + sizeof(signHashes); // the vector objects themselves
+
+    std::size_t totalBytes = sizeof(*this) + tableBytes + tableOverheadBytes + hashBytes;
+
+    std::printf("Estimated size of CountSketch object: %zu bytes (table: %zu, hashes: %zu)\n",
+                totalBytes, tableBytes, hashBytes);
+
     if(t > 10 || b > 10){
         printf("Table too large to print\n");
         return;

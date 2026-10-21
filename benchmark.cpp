@@ -2,6 +2,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <fstream>
 #include <vector>
 #include <algorithm>
 #include <cmath>
@@ -23,6 +24,26 @@
 // third line: validation_enabled (1 or 0)
 // fourth line: sketches to enable (ms,cm,cmu,cs) separated by , no spaces
 //todo fifth line: input stream (stdin or file path) NOT IMPLEMENTED YET MAYBE TO IMPLEMENT LATER
+
+std::size_t current_rss_kib() {
+    std::ifstream status("/proc/self/status");
+    std::string line;
+
+    while (std::getline(status, line)) {
+        std::istringstream fields(line);
+        std::string name;
+        std::size_t value;
+        std::string unit;
+
+        fields >> name >> value >> unit;
+
+        if (name == "VmRSS:") {
+            return value;
+        }
+    }
+
+    return 0;
+}
 
 struct CountMinBoundMetrics {
     std::size_t violations = 0;
@@ -195,12 +216,17 @@ std::unordered_map<std::uint64_t, std::uint64_t>make_exact_counts(const std::vec
 }
 
 double measure_insertion_ms(Sketch& sketch, const std::vector<std::uint64_t>& keys){
+    
     const auto start = std::chrono::steady_clock::now();
+
+    std::printf("Before sketch insertion: %zu KiB\n", current_rss_kib());
 
     for (const auto key : keys) {
         sketch.insert(key);
     }
 
+    std::printf("After sketch insertion: %zu KiB\n", current_rss_kib());
+    
     const auto end = std::chrono::steady_clock::now();
 
     return std::chrono::duration<double, std::milli>(end - start).count();
@@ -215,9 +241,6 @@ ErrorMetrics calculate_errors(
     if (exact_counts.empty()) {
         return metrics;
     }
-
-    double absolute_error_sum = 0.0;
-    double squared_error_sum = 0.0;
 
     // 1) Timed estimate-only pass
     std::vector<std::int64_t> estimates;
@@ -304,8 +327,16 @@ int main() {
     printf("Read keys from input stream\n");
 
     //! MS
+    std::printf("Before Misra-Gries: %zu KiB\n", current_rss_kib());
+
     MisraGries misra_gries(epsilon);
+
+    std::printf("After Misra-Gries initialization: %zu KiB\n", current_rss_kib());
+
+    misra_gries.printState();
+
     auto insertion_time_ms_ms = measure_insertion_ms(misra_gries, keys);
+
     ErrorMetrics metrics_ms = calculate_errors(misra_gries, exact_counts);
 
     const auto mg_bounds = check_misra_gries_bounds(
@@ -323,7 +354,10 @@ int main() {
     );
     
     //! CM
+    std::printf("Before Count-Min: %zu KiB\n", current_rss_kib());
     CountMin count_min(epsilon, delta);
+    std::printf("After Count-Min initialization: %zu KiB\n", current_rss_kib());
+    count_min.printState();
     auto insertion_time_ms_cm = measure_insertion_ms(count_min, keys);
     ErrorMetrics metrics_cm = calculate_errors(count_min, exact_counts);
 
@@ -341,14 +375,22 @@ int main() {
         bounds.allowed_error
     );
 
-    //! CMU
+    // //! CMU
+    std::printf("Before Count-Min (Conservative): %zu KiB\n", current_rss_kib());
     CountMin count_min_conservative(epsilon, delta, true);
+    std::printf("After Count-Min (Conservative) initialization: %zu KiB\n", current_rss_kib());
+    count_min_conservative.printState();
     auto insertion_time_ms_cmu = measure_insertion_ms(count_min_conservative, keys);
     ErrorMetrics metrics_cmu = calculate_errors(count_min_conservative, exact_counts);
+    // no bound computation for conservative updated
+
 
     // ! CS
+    std::printf("Before Count-Sketch: %zu KiB\n", current_rss_kib());
     CountSketch count_sketch(epsilon, delta); //! int64 vs uint64_t in return, can return negative values
     //! ho cambiato a int64 tutti gli uint64_t in return, perche countsketch puo ritornare valori negativi
+    std::printf("After Count-Sketch initialization: %zu KiB\n", current_rss_kib());
+    count_sketch.printState();
     auto insertion_time_ms_cs = measure_insertion_ms(count_sketch, keys);
     ErrorMetrics metrics_cs = calculate_errors(count_sketch, exact_counts);
 

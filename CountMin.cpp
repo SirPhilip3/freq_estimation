@@ -49,6 +49,18 @@ std::int64_t CountMin::estimate(std::uint64_t element) {
 }
 
 void CountMin::printState() const {
+
+    std::size_t tableBytes = t * s * sizeof(std::uint64_t);           // counters (heap)
+    std::size_t rowHeaders = t * sizeof(std::vector<std::uint64_t>);  // inner vector headers (heap)
+
+    std::size_t hashObjs = hashFunctions.size() * sizeof(KWiseIndependentHashFamily); // hash objects (heap)
+    std::size_t hashHeap = t * 2 * sizeof(std::uint64_t);                             // coefficient arrays (heap)
+
+    std::size_t totalBytes = sizeof(*this) + tableBytes + rowHeaders + hashObjs + hashHeap;
+
+    std::printf("Estimated size of CountMin object: %zu bytes (table: %zu, hashes: %zu)\n",
+                totalBytes, tableBytes, hashObjs + hashHeap);
+
     if(t > 10 || s > 10){
         printf("Table too large to print\n");
         return;

@@ -72,9 +72,23 @@ std::int64_t MisraGries::estimate(std::uint64_t element) { //! should be uint64_
 }
 
 void MisraGries::printState() {
-    printf("Current state of table: ");
-    for (const auto& pair : table) {
-        std::cout << "(" << pair.first << ", " << pair.second << ") ";
-    }
-    std::cout << std::endl;
+
+    // per node: the stored pair + the "next" pointer of the singly linked node (libstdc++-style layout)
+    std::size_t nodeSize     = sizeof(std::pair<const std::uint64_t, std::uint64_t>) + sizeof(void*);
+    std::size_t nodesBytes   = table.size() * nodeSize;                 // currently stored entries
+    std::size_t bucketsBytes = table.bucket_count() * sizeof(void*);    // bucket array
+
+    std::size_t totalBytes = sizeof(*this) + nodesBytes + bucketsBytes;
+
+    // worst case: the table is full (k entries)
+    std::size_t maxBytes = sizeof(*this) + k * nodeSize + bucketsBytes;
+
+    std::printf("Estimated size of MisraGries object: %zu bytes now (%zu entries, max %zu bytes at k=%zu)\n",
+                totalBytes, table.size(), maxBytes, k);
+
+    // printf("Current state of table: ");
+    // for (const auto& pair : table) {
+    //     std::cout << "(" << pair.first << ", " << pair.second << ") ";
+    // }
+    // std::cout << std::endl;
 }

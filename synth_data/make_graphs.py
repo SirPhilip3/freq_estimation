@@ -27,12 +27,12 @@ INCLUDE_DDOS = True
 
 RESULTS_CANDIDATES = [
     Path("results_10runs.txt"),
-    Path("graphs/results_10runs.txt"),
+    Path("synth_data/results/results_10runs.txt"),
     Path("results_2wiseCS_v2.txt"),
-    Path("graphs/results_2wiseCS_v2.txt"),
+    Path("synth_data/results/results_2wiseCS_v2.txt"),
 ]
-CSV_DIR = Path("graphs")
-OUT_DIR = Path("figures_v3_averaged")
+CSV_DIR = Path("synth_data/datasets/ip_csv_data")
+OUT_DIR = Path("figures/figures_v3_averaged")
 
 # Datasets from the most to the least skewed (change it if your ordering differs).
 DATASET_ORDER = ["zipf", "heavy90", "heavy50", "bimodal", "uniform_100k", "uniform_500k"]
@@ -291,8 +291,25 @@ def grouped_barh(ax, tab, lower, upper, datasets, value_fmt):
             xerr=errors,
             error_kw={"ecolor": "black", "elinewidth": 1, "capsize": 3},
         )
+        # for y, v in zip(ys, vals):
+        #     ax.text(v, y, " " + value_fmt(v), va="center", fontsize=7.5)
         for y, v in zip(ys, vals):
-            ax.text(v, y, " " + value_fmt(v), va="center", fontsize=7.5)
+            ax.annotate(
+                value_fmt(v),
+                xy=(v, y),
+                xytext=(5, 0),
+                textcoords="offset points",
+                ha="left",
+                va="center",
+                fontsize=9,
+                clip_on=False,
+                bbox={
+                    "facecolor": "white",
+                    "edgecolor": "none",
+                    "alpha": 0.75,
+                    "pad": 0.5,
+                },
+            )
     ax.set_yticks(range(len(datasets)))
     ax.set_yticklabels(labels(datasets))
     ax.invert_yaxis()
@@ -336,14 +353,21 @@ def fig_performance(raw_df, datasets, stats):
         raw_df, "estimation_ms", datasets
     )
 
-    fig, axes = plt.subplots(1, 2, figsize=(13, 0.9 * len(datasets) + 1.8))
+    # fig, axes = plt.subplots(1, 2, figsize=(13, 0.9 * len(datasets) + 1.8))
+    fig, axes = plt.subplots(
+        1,
+        2,
+        figsize=(16, 0.95 * len(datasets) + 2.2),
+        gridspec_kw={"wspace": 0.28},
+    )
     grouped_barh(
         axes[0], throughput, throughput_q10, throughput_q90,
         datasets, lambda v: f"{v:.2f}"
     )
     axes[0].set_xlabel("Million items per second   (higher is better)")
     axes[0].set_title("Insertion throughput (median, 10th–90th percentile)")
-    axes[0].set_xlim(0, throughput.max().max() * 1.15)
+    # axes[0].set_xlim(0, throughput.max().max() * 1.15)
+    axes[0].set_xlim(0, throughput.max().max() * 1.25)
 
     grouped_barh(
         axes[1], estimation, estimation_q10, estimation_q90,
@@ -353,7 +377,8 @@ def fig_performance(raw_df, datasets, stats):
     axes[1].set_xlabel("Total time to query all distinct keys (ms, log scale)")
     axes[1].set_title("Estimation time (median, 10th–90th percentile)")
     axes[1].set_yticklabels([])
-    axes[1].set_xlim(right=estimation.max().max() * 4)
+    # axes[1].set_xlim(right=estimation.max().max() * 4)
+    axes[1].set_xlim(right=estimation.max().max() * 5)
 
     sketch_legend(fig, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.06))
     fig.tight_layout()

@@ -9,7 +9,7 @@
                 // "-g3", //? for debugging
                 // "-g", //? for debugging
                 // "-O0", //? for debugging
-                // "-O2",
+                // "-O2", //? for debugging
                 "-march=native", //! for speed
                 "-flto", //! for speed
                 "-O3", //! for speed
@@ -33,6 +33,7 @@
                 "${file}",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",
+                "-Wl,--as-needed",
                 "-lssl",
                 "-lcrypto",
                 "-pthread",
