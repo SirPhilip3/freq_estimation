@@ -27,7 +27,7 @@ ssl_context_ptr on_tls_init(websocketpp::connection_hdl) {
     return ctx;
 }
 
-// --- UTF-8 helpers used by decoder ---
+// UTF-8 helpers used by decoder
 static std::vector<std::pair<uint32_t,std::string>> utf8_codepoints_with_strings(const std::string &s) {
     std::vector<std::pair<uint32_t,std::string>> out;
     const unsigned char *data = reinterpret_cast<const unsigned char*>(s.data());
@@ -67,7 +67,7 @@ static std::string first_utf8_char(const std::string &s) {
     return s.substr(0, len);
 }
 
-// --- Blitzortung LZW-like decoder (mirrors Rust decode) ---
+// Blitzortung LZW-like decoder (mirrors https://github.com/akeamc/blitzortung)
 static std::string blitzortung_decode(const std::string &ciphertext) {
     auto tokens = utf8_codepoints_with_strings(ciphertext);
     if (tokens.empty()) return {};
@@ -171,28 +171,58 @@ void StreamService::message_handler(websocketpp::connection_hdl, TlsClient::mess
     );
 }
 
+// void StreamService::run() {
+//     int retries = 0; //! stops after 5 succesfull connection 
+//     while(retries < 5) {
+//         printf("Attempting to connect to Blitzortung server (attempt %d)...\n", retries + 1);
+//         for (const std::string& uri : servers) {
+//             if (!running.load()) {
+//                 break;
+//             }
+
+//             std::cerr << "Connection attempt " << ": " << uri << '\n';
+
+//             if (!connect_and_run(uri)) {
+//                 std::cerr << "Failed to connect to " << uri << " (attempts " << (retries + 1) << ")\n";
+//                 ++retries;
+//             }
+
+//             if (should_stop.load()) {
+//                 return;
+//             }
+//         }
+//     }
+//     running.store(false);
+//     printf("Connection attempts exhausted.\n");
+// }
+
 void StreamService::run() {
-    int retries = 0; //! stops after 5 succesfull connection 
-    while(retries < 5) {
+    constexpr int maxErrors = 5;
+    int errors = 0;
+    int attempt = 0;
+
+    while (errors < maxErrors && running.load() && !should_stop.load() && !servers.empty()) {
         for (const std::string& uri : servers) {
-            if (!running.load()) {
+            // re-check every stop condition before each attempt
+            if (errors >= maxErrors || !running.load() || should_stop.load()) {
                 break;
             }
 
-            std::cerr << "Connection attempt " << ": " << uri << '\n';
+            std::cerr << "Connection attempt " << ++attempt << ": " << uri << '\n';
 
             if (!connect_and_run(uri)) {
-                std::cerr << "Failed to connect to " << uri << " (attempts " << (retries + 1) << ")\n";
-                ++retries;
-            }
-
-            if (should_stop.load()) {
-                return;
+                ++errors;
+                std::cerr << "Failed to connect to " << uri
+                          << " (errors " << errors << "/" << maxErrors << ")\n";
             }
         }
     }
+
     running.store(false);
-    printf("Connection attempts exhausted.\n");
+
+    if (errors >= maxErrors) {
+        printf("Connection attempts exhausted.\n");
+    }
 }
 
 void StreamService::configure_client() {

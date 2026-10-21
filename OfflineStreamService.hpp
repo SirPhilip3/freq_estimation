@@ -6,7 +6,7 @@
 
 class OfflineStreamService {
     private:
-        SketchManager& sketchManager; //! input stream since i want to stream like this unzip -p archive.zip | ./my_program 
+        SketchManager& sketchManager;  
         bool from_file = false;
 
     public:

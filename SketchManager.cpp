@@ -19,7 +19,7 @@ void SketchManager::enableCountMin() {
 
 void SketchManager::enableCountMinCU(){
     if (!count_min_cu) {
-        count_min_cu = std::make_unique<CountMin>(this->epsilon, this->delta, true); //! true is for conservative updates
+        count_min_cu = std::make_unique<CountMin>(this->epsilon, this->delta, true); // true is for conservative updates
     } else {
         printf("CountMinCU is already enabled.\n");
     }
@@ -93,7 +93,7 @@ std::vector<ValidationResult> SketchManager::validate(std::uint64_t element) {
 
     std::vector<ValidationResult> results;
 
-    if (misra_gries) { // more modular to avoid repetition, but for now it's fine
+    if (misra_gries) { 
         ValidationResult result;
         result.sketch_name = "Misra-Gries";
         result.element = element;

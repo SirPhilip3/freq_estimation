@@ -7,18 +7,17 @@
 
 #include "CountSketch.hpp"
 
-//! should use repetition for better accuracy
 
 CountSketch::CountSketch(float error, float delta){
     
-    b = std::ceil(3 / std::pow(error, 2)); // number of buckets //! ^2 stra grande before th i pu 4/epsilon^2
-    t = std::ceil(std::log(1 / delta)); // number of rows //? before th i put log(2/delta)
+    b = std::ceil(3 / std::pow(error, 2)); // number of buckets 
+    t = std::ceil(std::log(1 / delta)); // number of rows 
 
     table.resize(t, std::vector<std::int64_t>(b, 0));
 
     for (std::size_t i = 0; i < t; ++i) {
-        bucketHashes.emplace_back(1, b, 42 + i); //? 4-wise independent hash for bucket before
-        signHashes.emplace_back(1, 2, 142 + i); //? 4-wise independent hash for sign before
+        bucketHashes.emplace_back(1, b, 42 + i);
+        signHashes.emplace_back(1, 2, 142 + i);
     }
 
 }

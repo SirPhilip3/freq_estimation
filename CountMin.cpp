@@ -1,6 +1,5 @@
 #include <vector>
 #include <random>
-// #include "UniversalHash.hpp" //!NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 #include "KWiseIndependentHashFamily.hpp"
 #include "CountMin.hpp"
 
@@ -24,11 +23,9 @@ void CountMin::insert(std::uint64_t element) {
         if ( conservativeUpdate ) {
             minimum = std::min(minimum, table[i][indices[i]]); // compute the minimum value across all hash functions for the given element
         }
-        // minimum = std::min(minimum, table[i][indices[i]]); // compute the minimum value across all hash functions for the given element
     }
 
     for (std::size_t i = 0; i < t; ++i) { // iterate over each hash function, or each row of the table
-        // std::size_t index = hashFunctions[i].hash(element);
         if (conservativeUpdate) {
             if (table[i][indices[i]] == minimum) {
                 ++table[i][indices[i]];
@@ -75,5 +72,3 @@ void CountMin::printState() const {
         printf("\n");
     }
 };
-
-//! maybe range queries here 

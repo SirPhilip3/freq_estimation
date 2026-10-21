@@ -43,5 +43,5 @@ void OfflineStreamService::run(std::istream& in) {
         // }
         // printf("Processed line: %zu\n", line_number);
     }
-    printf("integer conversion for ip : 172.31.69.25 %u\n", ipv4_to_uint32("172.31.69.25"));
+    printf("integer conversion for test ip : 172.31.69.25 %u\n", ipv4_to_uint32("172.31.69.25"));
 }

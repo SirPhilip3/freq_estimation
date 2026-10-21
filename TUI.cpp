@@ -2,7 +2,7 @@
 #include <string>
 #include <fstream>
 #include <sstream>
-// #include <functional>
+
 
 #include "HelpText.hpp"
 #include "HelpTextOffline.hpp"
@@ -18,8 +18,7 @@ TUI::~TUI(){ //! only in offline to cleanup the manually created fake service si
     }
 }
 
-TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new StreamService(manager))), isOfflineMode(true) { // Create a dummy StreamService for offline mode
-    // this->streamService = *(new StreamService(manager)); //! Create a dummy StreamService for offline mode NOT USED
+TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new StreamService(manager))), isOfflineMode(true) { //! Create a dummy StreamService for offline mode
     commandHandlers = {
         {"help", [](std::istringstream& args) {
             std::cout << HELP_TEXT_OFFLINE;
@@ -71,7 +70,6 @@ TUI::TUI(SketchManager& manager) : sketchManager(manager), streamService(*(new S
                 std::cout << "Invalid element for validation." << std::endl;
             }
         }},
-    // Add more command handlers here
     };
 }
 
@@ -169,7 +167,6 @@ TUI::TUI(SketchManager& manager, StreamService& service) : sketchManager(manager
                 std::cout << "Invalid element for validation." << std::endl;
             }
         }},
-    // Add more command handlers here
     };
 }
 

@@ -42,7 +42,7 @@ public:
     StreamService(SketchManager& manager) : sketchManager(manager) {};
     ~StreamService();
     void start();
-    void start(int seconds); // to implemetent
+    void start(int seconds); //! not implemented
     void stop();
     bool status();
     const Stats& get_stats() const {

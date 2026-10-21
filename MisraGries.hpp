@@ -10,7 +10,6 @@
 class MisraGries : public Sketch
 {
 private:
-    // std::vector<std::pair<std::uint64_t, std::uint64_t>> table;
     std::unordered_map<std::uint64_t, std::uint64_t> table;
     std::size_t k;
 

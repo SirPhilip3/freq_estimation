@@ -21,7 +21,6 @@ struct ValidationResult {
     std::string sketch_name; // Name of the sketch for identification
 };
 
-
 class SketchManager {
 private:
     std::unique_ptr<MisraGries> misra_gries;

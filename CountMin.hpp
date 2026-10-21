@@ -3,7 +3,6 @@
 
 #include <vector>
 #include <cstdint>
-// #include "UniversalHash.hpp"
 #include "KWiseIndependentHashFamily.hpp"
 #include "Sketch.hpp"
 
@@ -17,7 +16,6 @@ private:
     bool conservativeUpdate = false; // Default to conservative update
 public:
     CountMin(float epsilon, float delta, bool conservativeUpdate = false);
-    // CountMin(int t, int s);
     void insert(std::uint64_t element) override;
     std::int64_t estimate(std::uint64_t element) override; //! should be uint64_t
 

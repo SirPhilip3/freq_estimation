@@ -18,13 +18,7 @@
 #include "Sketch.hpp"
 #include <chrono>
 
-// setup txt formate : 
-// first line: epsilon
-// second line: delta
-// third line: validation_enabled (1 or 0)
-// fourth line: sketches to enable (ms,cm,cmu,cs) separated by , no spaces
-//todo fifth line: input stream (stdin or file path) NOT IMPLEMENTED YET MAYBE TO IMPLEMENT LATER
-
+//! not accurate 
 std::size_t current_rss_kib() {
     std::ifstream status("/proc/self/status");
     std::string line;
@@ -65,8 +59,6 @@ CountMinBoundMetrics check_count_min_bounds(
         const auto error =
             estimate - static_cast<std::int64_t>(exact_count);
 
-        // Count-Min should never underestimate.
-        // Its additive error should be at most epsilon * N.
         if (estimate < static_cast<std::int64_t>(exact_count) ||
             static_cast<double>(error) > metrics.allowed_error) {
             ++metrics.violations;
@@ -157,43 +149,6 @@ struct ErrorMetrics {
     double estimate_ms = 0.0;
 };
 
-//! to remove if use non-IPv4 input stream
-std::uint32_t ipv4_to_uint32_(const std::string& ip) {
-    std::stringstream ss(ip);
-    std::string part;
-    std::uint32_t out = 0;
-    int shift = 24;
-
-    while (std::getline(ss, part, '.')) {
-        unsigned int octet = std::stoul(part);
-        out |= (static_cast<std::uint32_t>(octet) << shift);
-        shift -= 8;
-    }
-
-    return out;
-}
-
-//! to remove if use non-IPv4 input stream
-std::vector<std::uint64_t> read_ip_stream(std::istream& input) {
-    std::vector<std::uint64_t> keys;
-
-    std::string line;
-    std::getline(input, line); // Skip CSV header.
-
-    while (std::getline(input, line)) {
-        std::stringstream ss(line);
-        std::string field;
-
-        std::getline(ss, field, ','); // Row number
-        std::getline(ss, field, ','); // Flow ID
-        std::getline(ss, field, ','); // Source IP
-
-        keys.push_back(ipv4_to_uint32_(field));
-    }
-
-    return keys;
-}
-
 std::vector<std::uint64_t> read_stream(std::istream& input) {
     std::vector<std::uint64_t> keys;
 
@@ -205,7 +160,7 @@ std::vector<std::uint64_t> read_stream(std::istream& input) {
     return keys;
 }
 
-std::unordered_map<std::uint64_t, std::uint64_t>make_exact_counts(const std::vector<std::uint64_t>& keys) {
+std::unordered_map<std::uint64_t, std::uint64_t> make_exact_counts(const std::vector<std::uint64_t>& keys) {
     std::unordered_map<std::uint64_t, std::uint64_t> counts;
 
     for (auto key : keys) {
@@ -242,7 +197,6 @@ ErrorMetrics calculate_errors(
         return metrics;
     }
 
-    // 1) Timed estimate-only pass
     std::vector<std::int64_t> estimates;
     estimates.resize(exact_counts.size());
 
@@ -254,7 +208,6 @@ ErrorMetrics calculate_errors(
     auto end = std::chrono::steady_clock::now();
     metrics.estimate_ms = std::chrono::duration<double, std::milli>(end - start).count();
 
-    // 2) Untimed error pass
     double absolute_error_sum = 0.0;
     double squared_error_sum = 0.0;
     metrics.maximum_absolute_error = 0;
@@ -273,42 +226,6 @@ ErrorMetrics calculate_errors(
     const double n = static_cast<double>(exact_counts.size());
     metrics.mae = absolute_error_sum / n;
     metrics.rmse = std::sqrt(squared_error_sum / n);
-
-    // const auto start = std::chrono::steady_clock::now();
-
-    // for (const auto& [key, exact_count] : exact_counts) {
-    //     const std::int64_t estimate = sketch.estimate(key);
-
-    //     const std::int64_t error =
-    //         estimate - static_cast<std::int64_t>(exact_count);
-
-    //     const std::int64_t absolute_error =
-    //         std::abs(error);
-
-    //     absolute_error_sum +=
-    //         static_cast<double>(absolute_error);
-
-    //     const double error_as_double =
-    //         static_cast<double>(error);
-
-    //     squared_error_sum +=
-    //         error_as_double * error_as_double;
-
-    //     metrics.maximum_absolute_error =
-    //         std::max(
-    //             metrics.maximum_absolute_error,
-    //             absolute_error
-    //         );
-    // }
-
-    // const auto end = std::chrono::steady_clock::now();
-
-    // metrics.estimate_ms = std::chrono::duration<double, std::milli>(end - start).count();
-
-    // const double count = static_cast<double>(exact_counts.size());
-
-    // metrics.mae = absolute_error_sum / count;
-    // metrics.rmse = std::sqrt(squared_error_sum / count);
 
     return metrics;
 }

@@ -14,9 +14,6 @@ std::size_t MisraGries::getK() const {
 }
 
 void MisraGries::insert(std::uint64_t element) {
-    //! unoptimized implementation, as in the theory
-
-    // MisraGries::printState();
 
     auto it = table.find(element);
     if(it != table.end()) {
@@ -24,29 +21,12 @@ void MisraGries::insert(std::uint64_t element) {
         return;
     }
 
-    // for (auto& pair : table){
-    //     if (pair.first == element) {
-    //         pair.second++;
-    //         return;
-    //     }
-    // }
-    
-    // if(table.size() < k) {
-    //     table.insert({element, 1});
-    // }
-
     if(table.size() < k) {
         table[element] = 1;
         return;
     }
 
-    //! after this the table alread has k elements, so we need to decrement all counts and remove any that reach zero
-
-    // if(table.size() == k) {
-    //     for (auto& pair : table) {
-    //         pair.second--;
-    //     }
-    // }
+    // after this the table alread has k elements, so we need to decrement all counts and remove any that reach zero
     
     for (auto it = table.begin(); it != table.end();) {
         it->second--;
@@ -58,12 +38,7 @@ void MisraGries::insert(std::uint64_t element) {
     }
 }
 
-std::int64_t MisraGries::estimate(std::uint64_t element) { //! should be uint64_t
-    // for (const auto& pair : table) {
-    //     if (pair.first == element) {
-    //         return pair.second;
-    //     }
-    // }
+std::int64_t MisraGries::estimate(std::uint64_t element) { 
 
     if (table.find(element) != table.end()) {
         return table[element];
@@ -71,24 +46,50 @@ std::int64_t MisraGries::estimate(std::uint64_t element) { //! should be uint64_
     return 0;
 }
 
-void MisraGries::printState() {
+// void MisraGries::printState() { 
 
-    // per node: the stored pair + the "next" pointer of the singly linked node (libstdc++-style layout)
-    std::size_t nodeSize     = sizeof(std::pair<const std::uint64_t, std::uint64_t>) + sizeof(void*);
-    std::size_t nodesBytes   = table.size() * nodeSize;                 // currently stored entries
-    std::size_t bucketsBytes = table.bucket_count() * sizeof(void*);    // bucket array
+//     // per node: the stored pair + the "next" pointer of the singly linked node 
+//     std::size_t nodeSize     = sizeof(std::pair<const std::uint64_t, std::uint64_t>) + sizeof(void*);
+//     std::size_t nodesBytes   = table.size() * nodeSize;                 // currently stored entries
+//     std::size_t bucketsBytes = table.bucket_count() * sizeof(void*);    // bucket array
 
-    std::size_t totalBytes = sizeof(*this) + nodesBytes + bucketsBytes;
+//     std::size_t totalBytes = sizeof(*this) + nodesBytes + bucketsBytes;
 
-    // worst case: the table is full (k entries)
-    std::size_t maxBytes = sizeof(*this) + k * nodeSize + bucketsBytes;
+//     // worst case: the table is full (k entries)
+//     std::size_t maxBytes = sizeof(*this) + k * nodeSize + bucketsBytes;
+
+//     std::printf("Estimated size of MisraGries object: %zu bytes now (%zu entries, max %zu bytes at k=%zu)\n",
+//                 totalBytes, table.size(), maxBytes, k);
+
+//     printf("Current state of table: ");
+//     for (const auto& pair : table) {
+//         std::cout << "(" << pair.first << ", " << pair.second << ") ";
+//     }
+//     std::cout << std::endl;
+// }
+
+void MisraGries::printState() { //! Fixed version with more accurate memory estimation
+
+    // per node: the stored pair + the "next" pointer (libstdc++, no cached hash for integer keys)
+    std::size_t nodeSize = sizeof(std::pair<const std::uint64_t, std::uint64_t>) + sizeof(void*);
+
+    // current state
+    std::size_t nodesBytes   = table.size() * nodeSize;
+    std::size_t bucketsBytes = table.bucket_count() * sizeof(void*);
+    std::size_t totalBytes   = sizeof(*this) + nodesBytes + bucketsBytes;
+
+    // worst case: the table is full (k entries), with enough buckets to hold k entries
+    // without exceeding max_load_factor
+    std::size_t neededBuckets = static_cast<std::size_t>(std::ceil(k / table.max_load_factor()));
+    std::size_t maxBuckets    = std::max(table.bucket_count(), neededBuckets);
+    std::size_t maxBytes      = sizeof(*this) + k * nodeSize + maxBuckets * sizeof(void*);
 
     std::printf("Estimated size of MisraGries object: %zu bytes now (%zu entries, max %zu bytes at k=%zu)\n",
                 totalBytes, table.size(), maxBytes, k);
 
-    // printf("Current state of table: ");
-    // for (const auto& pair : table) {
-    //     std::cout << "(" << pair.first << ", " << pair.second << ") ";
-    // }
-    // std::cout << std::endl;
+    printf("Current state of table: ");
+    for (const auto& pair : table) {
+        std::cout << "(" << pair.first << ", " << pair.second << ") ";
+    }
+    std::cout << std::endl;
 }

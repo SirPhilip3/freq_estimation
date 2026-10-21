@@ -21,7 +21,7 @@ private:
 public:
     CountSketch(float error, float delta);
     void insert(std::uint64_t x) override;
-    std::int64_t estimate(std::uint64_t y) override; //! given an element returns an estimate of its frequency, can return negative values
+    std::int64_t estimate(std::uint64_t y) override; 
 
     void printState() const;
 };

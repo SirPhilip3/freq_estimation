@@ -17,13 +17,6 @@
 #include "Sketch.hpp"
 #include <chrono>
 
-// setup txt formate : 
-// first line: epsilon
-// second line: delta
-// third line: validation_enabled (1 or 0)
-// fourth line: sketches to enable (ms,cm,cmu,cs) separated by , no spaces
-//todo fifth line: input stream (stdin or file path) NOT IMPLEMENTED YET MAYBE TO IMPLEMENT LATER
-
 struct CountMinBoundMetrics {
     std::size_t violations = 0;
     std::int64_t maximum_overestimate = 0;
@@ -44,8 +37,6 @@ CountMinBoundMetrics check_count_min_bounds(
         const auto error =
             estimate - static_cast<std::int64_t>(exact_count);
 
-        // Count-Min should never underestimate.
-        // Its additive error should be at most epsilon * N.
         if (estimate < static_cast<std::int64_t>(exact_count) ||
             static_cast<double>(error) > metrics.allowed_error) {
             ++metrics.violations;
@@ -136,8 +127,6 @@ struct ErrorMetrics {
     double estimate_ms = 0.0;
 };
 
-//! to remove if use non-IPv4 input stream
-//note: used for ddos
 std::uint32_t ipv4_to_uint32_(const std::string& ip) {
     std::stringstream ss(ip);
     std::string part;
@@ -153,8 +142,6 @@ std::uint32_t ipv4_to_uint32_(const std::string& ip) {
     return out;
 }
 
-//! to remove if use non-IPv4 input stream
-//note: used for ddos
 std::vector<std::uint64_t> read_ip_stream(std::istream& input) {
     std::vector<std::uint64_t> keys;
 
@@ -175,18 +162,7 @@ std::vector<std::uint64_t> read_ip_stream(std::istream& input) {
     return keys;
 }
 
-std::vector<std::uint64_t> read_stream(std::istream& input) {
-    std::vector<std::uint64_t> keys;
-
-    std::uint64_t key;
-    while (input >> key) {
-        keys.push_back(key);
-    }
-
-    return keys;
-}
-
-std::unordered_map<std::uint64_t, std::uint64_t>make_exact_counts(const std::vector<std::uint64_t>& keys) {
+std::unordered_map<std::uint64_t, std::uint64_t> make_exact_counts(const std::vector<std::uint64_t>& keys) {
     std::unordered_map<std::uint64_t, std::uint64_t> counts;
 
     for (auto key : keys) {
@@ -218,7 +194,6 @@ ErrorMetrics calculate_errors(
         return metrics;
     }
 
-    // 1) Timed estimate-only pass
     std::vector<std::int64_t> estimates;
     estimates.resize(exact_counts.size());
 
@@ -230,7 +205,6 @@ ErrorMetrics calculate_errors(
     auto end = std::chrono::steady_clock::now();
     metrics.estimate_ms = std::chrono::duration<double, std::milli>(end - start).count();
 
-    // 2) Untimed error pass
     double absolute_error_sum = 0.0;
     double squared_error_sum = 0.0;
     metrics.maximum_absolute_error = 0;
@@ -249,42 +223,6 @@ ErrorMetrics calculate_errors(
     const double n = static_cast<double>(exact_counts.size());
     metrics.mae = absolute_error_sum / n;
     metrics.rmse = std::sqrt(squared_error_sum / n);
-
-    // const auto start = std::chrono::steady_clock::now();
-
-    // for (const auto& [key, exact_count] : exact_counts) {
-    //     const std::int64_t estimate = sketch.estimate(key);
-
-    //     const std::int64_t error =
-    //         estimate - static_cast<std::int64_t>(exact_count);
-
-    //     const std::int64_t absolute_error =
-    //         std::abs(error);
-
-    //     absolute_error_sum +=
-    //         static_cast<double>(absolute_error);
-
-    //     const double error_as_double =
-    //         static_cast<double>(error);
-
-    //     squared_error_sum +=
-    //         error_as_double * error_as_double;
-
-    //     metrics.maximum_absolute_error =
-    //         std::max(
-    //             metrics.maximum_absolute_error,
-    //             absolute_error
-    //         );
-    // }
-
-    // const auto end = std::chrono::steady_clock::now();
-
-    // metrics.estimate_ms = std::chrono::duration<double, std::milli>(end - start).count();
-
-    // const double count = static_cast<double>(exact_counts.size());
-
-    // metrics.mae = absolute_error_sum / count;
-    // metrics.rmse = std::sqrt(squared_error_sum / count);
 
     return metrics;
 }
@@ -342,12 +280,13 @@ int main() {
 
     //! CMU
     CountMin count_min_conservative(epsilon, delta, true);
+    // we use the same d and w computation as the standard Count-Min sketch, but with conservative update enabled
     auto insertion_time_ms_cmu = measure_insertion_ms(count_min_conservative, keys);
     ErrorMetrics metrics_cmu = calculate_errors(count_min_conservative, exact_counts);
+    // no bounds calculation 
 
     // ! CS
-    CountSketch count_sketch(epsilon, delta); //! int64 vs uint64_t in return, can return negative values
-    //! ho cambiato a int64 tutti gli uint64_t in return, perche countsketch puo ritornare valori negativi
+    CountSketch count_sketch(epsilon, delta);
     auto insertion_time_ms_cs = measure_insertion_ms(count_sketch, keys);
     ErrorMetrics metrics_cs = calculate_errors(count_sketch, exact_counts);
 
