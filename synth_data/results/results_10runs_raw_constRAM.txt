@@ -1,0 +1,1180 @@
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 1/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 304.660, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.999
+Count-Min: Insertion Time (ms): 750.788, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 5.980
+Count-Min (Conservative): Insertion Time (ms): 877.546, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 6.152
+Count-Sketch: Insertion Time (ms): 1015.345, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 22.836
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 2/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 265.893, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.875
+Count-Min: Insertion Time (ms): 691.054, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 6.021
+Count-Min (Conservative): Insertion Time (ms): 773.177, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 5.832
+Count-Sketch: Insertion Time (ms): 1130.450, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 16.350
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 3/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 286.591, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.883
+Count-Min: Insertion Time (ms): 527.188, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 5.488
+Count-Min (Conservative): Insertion Time (ms): 791.090, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 8.678
+Count-Sketch: Insertion Time (ms): 1313.096, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 16.886
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 4/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 232.060, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.964
+Count-Min: Insertion Time (ms): 664.176, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 5.685
+Count-Min (Conservative): Insertion Time (ms): 879.095, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 6.113
+Count-Sketch: Insertion Time (ms): 1099.433, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 15.839
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 5/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 300.990, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.965
+Count-Min: Insertion Time (ms): 568.557, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 5.491
+Count-Min (Conservative): Insertion Time (ms): 715.350, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 5.626
+Count-Sketch: Insertion Time (ms): 1301.760, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 15.840
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 6/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 197.143, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.927
+Count-Min: Insertion Time (ms): 663.945, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 7.113
+Count-Min (Conservative): Insertion Time (ms): 886.084, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 5.841
+Count-Sketch: Insertion Time (ms): 1315.749, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 16.167
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 7/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 291.257, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.868
+Count-Min: Insertion Time (ms): 625.020, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 5.590
+Count-Min (Conservative): Insertion Time (ms): 775.776, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 5.497
+Count-Sketch: Insertion Time (ms): 1304.002, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 16.122
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 8/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 218.937, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.890
+Count-Min: Insertion Time (ms): 633.811, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 6.425
+Count-Min (Conservative): Insertion Time (ms): 816.854, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 5.604
+Count-Sketch: Insertion Time (ms): 1075.652, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 16.141
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 9/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 320.271, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 2.132
+Count-Min: Insertion Time (ms): 516.152, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 5.703
+Count-Min (Conservative): Insertion Time (ms): 856.982, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 5.607
+Count-Sketch: Insertion Time (ms): 1197.907, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 15.872
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/bimodal.dat (run 10/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 46, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 953, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 949, allowed: 1216.593
+Misra-Gries: Insertion Time (ms): 228.256, MAE: 14.558, RMSE: 18.212, Max AE: 46, Estimation Time (ms): 1.862
+Count-Min: Insertion Time (ms): 616.999, MAE: 45.241, RMSE: 67.728, Max AE: 953, Estimation Time (ms): 5.514
+Count-Min (Conservative): Insertion Time (ms): 763.550, MAE: 19.214, RMSE: 51.777, Max AE: 887, Estimation Time (ms): 5.625
+Count-Sketch: Insertion Time (ms): 1327.720, MAE: 66.178, RMSE: 179.661, Max AE: 949, Estimation Time (ms): 16.298
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 1/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 448.436, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.714
+Count-Min: Insertion Time (ms): 638.694, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 6.098
+Count-Min (Conservative): Insertion Time (ms): 833.141, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.570
+Count-Sketch: Insertion Time (ms): 840.201, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 15.567
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 2/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 376.569, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.537
+Count-Min: Insertion Time (ms): 603.532, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.845
+Count-Min (Conservative): Insertion Time (ms): 822.707, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.742
+Count-Sketch: Insertion Time (ms): 1307.767, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 19.791
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 3/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 492.638, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.613
+Count-Min: Insertion Time (ms): 634.090, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.630
+Count-Min (Conservative): Insertion Time (ms): 834.811, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.726
+Count-Sketch: Insertion Time (ms): 1016.537, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 16.055
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 4/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 489.231, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.547
+Count-Min: Insertion Time (ms): 655.231, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.743
+Count-Min (Conservative): Insertion Time (ms): 869.087, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.731
+Count-Sketch: Insertion Time (ms): 1049.728, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 15.644
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 5/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 425.553, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.565
+Count-Min: Insertion Time (ms): 601.791, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.606
+Count-Min (Conservative): Insertion Time (ms): 842.367, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.683
+Count-Sketch: Insertion Time (ms): 1279.822, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 15.783
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 6/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 496.718, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.480
+Count-Min: Insertion Time (ms): 641.815, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.484
+Count-Min (Conservative): Insertion Time (ms): 831.599, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.780
+Count-Sketch: Insertion Time (ms): 1293.600, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 15.587
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 7/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 479.627, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.546
+Count-Min: Insertion Time (ms): 630.786, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 6.180
+Count-Min (Conservative): Insertion Time (ms): 842.064, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.583
+Count-Sketch: Insertion Time (ms): 1299.961, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 16.206
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 8/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 377.049, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.593
+Count-Min: Insertion Time (ms): 595.997, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.705
+Count-Min (Conservative): Insertion Time (ms): 742.189, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.755
+Count-Sketch: Insertion Time (ms): 928.459, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 15.824
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 9/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 470.012, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.553
+Count-Min: Insertion Time (ms): 564.667, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.760
+Count-Min (Conservative): Insertion Time (ms): 734.057, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.529
+Count-Sketch: Insertion Time (ms): 896.973, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 16.761
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy50.dat (run 10/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 157, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 308, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 166, allowed: 67500.346
+Misra-Gries: Insertion Time (ms): 456.093, MAE: 49.686, RMSE: 50.186, Max AE: 157, Estimation Time (ms): 2.597
+Count-Min: Insertion Time (ms): 647.741, MAE: 191.132, RMSE: 193.889, Max AE: 308, Estimation Time (ms): 5.651
+Count-Min (Conservative): Insertion Time (ms): 882.019, MAE: 65.440, RMSE: 65.816, Max AE: 95, Estimation Time (ms): 5.720
+Count-Sketch: Insertion Time (ms): 1079.324, MAE: 34.508, RMSE: 42.579, Max AE: 166, Estimation Time (ms): 15.517
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 1/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 127.805, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.213
+Count-Min: Insertion Time (ms): 514.309, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.478
+Count-Min (Conservative): Insertion Time (ms): 688.242, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 6.174
+Count-Sketch: Insertion Time (ms): 1143.340, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 15.414
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 2/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 207.357, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.149
+Count-Min: Insertion Time (ms): 623.552, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.574
+Count-Min (Conservative): Insertion Time (ms): 721.027, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 5.936
+Count-Sketch: Insertion Time (ms): 1212.313, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 16.609
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 3/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 187.813, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.206
+Count-Min: Insertion Time (ms): 625.915, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 6.172
+Count-Min (Conservative): Insertion Time (ms): 715.123, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 6.205
+Count-Sketch: Insertion Time (ms): 1295.575, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 15.833
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 4/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 198.962, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.253
+Count-Min: Insertion Time (ms): 584.390, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.805
+Count-Min (Conservative): Insertion Time (ms): 604.296, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 5.699
+Count-Sketch: Insertion Time (ms): 711.872, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 15.422
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 5/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 197.482, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.192
+Count-Min: Insertion Time (ms): 662.239, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.780
+Count-Min (Conservative): Insertion Time (ms): 603.985, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 6.472
+Count-Sketch: Insertion Time (ms): 1069.319, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 15.860
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 6/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 196.179, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.278
+Count-Min: Insertion Time (ms): 648.332, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.732
+Count-Min (Conservative): Insertion Time (ms): 718.601, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 6.234
+Count-Sketch: Insertion Time (ms): 1127.862, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 17.093
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 7/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 196.184, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.174
+Count-Min: Insertion Time (ms): 655.790, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.992
+Count-Min (Conservative): Insertion Time (ms): 718.269, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 5.848
+Count-Sketch: Insertion Time (ms): 1308.410, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 17.743
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 8/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 198.998, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.175
+Count-Min: Insertion Time (ms): 662.635, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.823
+Count-Min (Conservative): Insertion Time (ms): 722.779, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 5.724
+Count-Sketch: Insertion Time (ms): 1296.039, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 16.581
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 9/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 167.947, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.484
+Count-Min: Insertion Time (ms): 638.476, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.828
+Count-Min (Conservative): Insertion Time (ms): 718.249, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 7.974
+Count-Sketch: Insertion Time (ms): 1166.835, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 15.584
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/heavy90.dat (run 10/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 31, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 63, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 38, allowed: 121500.011
+Misra-Gries: Insertion Time (ms): 128.757, MAE: 9.811, RMSE: 10.292, Max AE: 31, Estimation Time (ms): 2.255
+Count-Min: Insertion Time (ms): 608.785, MAE: 35.963, RMSE: 36.615, Max AE: 63, Estimation Time (ms): 5.546
+Count-Min (Conservative): Insertion Time (ms): 716.247, MAE: 12.822, RMSE: 13.171, Max AE: 22, Estimation Time (ms): 5.844
+Count-Sketch: Insertion Time (ms): 1304.128, MAE: 7.202, RMSE: 8.877, Max AE: 38, Estimation Time (ms): 16.106
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 1/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 746.817, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.571
+Count-Min: Insertion Time (ms): 642.294, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 7.001
+Count-Min (Conservative): Insertion Time (ms): 939.889, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.562
+Count-Sketch: Insertion Time (ms): 1302.856, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 15.825
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 2/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 600.055, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.740
+Count-Min: Insertion Time (ms): 515.973, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.989
+Count-Min (Conservative): Insertion Time (ms): 929.622, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.623
+Count-Sketch: Insertion Time (ms): 723.740, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 15.277
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 3/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 753.633, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.836
+Count-Min: Insertion Time (ms): 637.067, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.661
+Count-Min (Conservative): Insertion Time (ms): 959.873, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 10.079
+Count-Sketch: Insertion Time (ms): 858.572, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 15.400
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 4/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 586.242, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.633
+Count-Min: Insertion Time (ms): 572.084, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 7.288
+Count-Min (Conservative): Insertion Time (ms): 957.359, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.546
+Count-Sketch: Insertion Time (ms): 1289.837, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 15.679
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 5/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 753.749, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.510
+Count-Min: Insertion Time (ms): 654.180, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.746
+Count-Min (Conservative): Insertion Time (ms): 947.189, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 8.923
+Count-Sketch: Insertion Time (ms): 1317.748, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 15.636
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 6/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 735.887, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 3.863
+Count-Min: Insertion Time (ms): 657.678, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.563
+Count-Min (Conservative): Insertion Time (ms): 933.526, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.608
+Count-Sketch: Insertion Time (ms): 1270.270, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 16.027
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 7/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 753.026, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.641
+Count-Min: Insertion Time (ms): 573.277, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.678
+Count-Min (Conservative): Insertion Time (ms): 906.059, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.613
+Count-Sketch: Insertion Time (ms): 1038.599, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 17.969
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 8/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 638.376, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.530
+Count-Min: Insertion Time (ms): 495.515, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.731
+Count-Min (Conservative): Insertion Time (ms): 895.457, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.685
+Count-Sketch: Insertion Time (ms): 997.265, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 15.896
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 9/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 599.298, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 3.054
+Count-Min: Insertion Time (ms): 635.716, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.607
+Count-Min (Conservative): Insertion Time (ms): 968.003, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.727
+Count-Sketch: Insertion Time (ms): 1296.206, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 16.016
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_100k.dat (run 10/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 147, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 601, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 319, allowed: 429.027
+Misra-Gries: Insertion Time (ms): 733.270, MAE: 99.688, RMSE: 100.183, Max AE: 147, Estimation Time (ms): 2.658
+Count-Min: Insertion Time (ms): 488.811, MAE: 385.987, RMSE: 391.474, Max AE: 601, Estimation Time (ms): 5.712
+Count-Min (Conservative): Insertion Time (ms): 883.982, MAE: 131.198, RMSE: 131.573, Max AE: 170, Estimation Time (ms): 5.786
+Count-Sketch: Insertion Time (ms): 855.303, MAE: 68.310, RMSE: 84.827, Max AE: 319, Estimation Time (ms): 15.405
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 1/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 777.097, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 19.581
+Count-Min: Insertion Time (ms): 616.740, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 32.471
+Count-Min (Conservative): Insertion Time (ms): 920.386, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 32.476
+Count-Sketch: Insertion Time (ms): 726.860, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 85.092
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 2/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 753.327, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 16.644
+Count-Min: Insertion Time (ms): 659.823, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 35.463
+Count-Min (Conservative): Insertion Time (ms): 1149.033, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 40.004
+Count-Sketch: Insertion Time (ms): 1472.550, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 101.462
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 3/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 761.316, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 16.448
+Count-Min: Insertion Time (ms): 672.596, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 34.560
+Count-Min (Conservative): Insertion Time (ms): 937.755, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 32.488
+Count-Sketch: Insertion Time (ms): 1318.219, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 91.141
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 4/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 812.787, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 17.162
+Count-Min: Insertion Time (ms): 560.250, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 35.303
+Count-Min (Conservative): Insertion Time (ms): 908.244, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 33.520
+Count-Sketch: Insertion Time (ms): 1049.916, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 83.889
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 5/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 734.598, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 17.262
+Count-Min: Insertion Time (ms): 517.214, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 32.510
+Count-Min (Conservative): Insertion Time (ms): 890.242, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 31.660
+Count-Sketch: Insertion Time (ms): 718.423, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 82.841
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 6/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 667.543, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 15.958
+Count-Min: Insertion Time (ms): 655.702, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 33.385
+Count-Min (Conservative): Insertion Time (ms): 935.634, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 32.379
+Count-Sketch: Insertion Time (ms): 1021.712, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 88.439
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 7/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 634.217, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 16.388
+Count-Min: Insertion Time (ms): 636.755, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 33.163
+Count-Min (Conservative): Insertion Time (ms): 942.254, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 32.092
+Count-Sketch: Insertion Time (ms): 1046.685, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 83.185
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 8/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 735.275, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 16.595
+Count-Min: Insertion Time (ms): 634.920, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 32.701
+Count-Min (Conservative): Insertion Time (ms): 943.927, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 32.115
+Count-Sketch: Insertion Time (ms): 1301.706, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 84.332
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 9/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 731.097, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 19.994
+Count-Min: Insertion Time (ms): 638.871, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 34.163
+Count-Min (Conservative): Insertion Time (ms): 929.031, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 32.527
+Count-Sketch: Insertion Time (ms): 1296.086, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 85.124
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/uniform_500k.dat (run 10/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 44, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 625, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 122, allowed: 195.626
+Misra-Gries: Insertion Time (ms): 715.013, MAE: 19.938, RMSE: 20.431, Max AE: 44, Estimation Time (ms): 16.525
+Count-Min: Insertion Time (ms): 634.542, MAE: 545.308, RMSE: 545.645, Max AE: 625, Estimation Time (ms): 33.406
+Count-Min (Conservative): Insertion Time (ms): 893.577, MAE: 199.968, RMSE: 200.018, Max AE: 218, Estimation Time (ms): 32.595
+Count-Sketch: Insertion Time (ms): 1110.763, MAE: 23.847, RMSE: 29.699, Max AE: 122, Estimation Time (ms): 85.988
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 1/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 123.220, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.536
+Count-Min: Insertion Time (ms): 714.545, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.300
+Count-Min (Conservative): Insertion Time (ms): 691.711, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.178
+Count-Sketch: Insertion Time (ms): 1309.648, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.818
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 2/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 66.974, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.470
+Count-Min: Insertion Time (ms): 588.087, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.123
+Count-Min (Conservative): Insertion Time (ms): 600.851, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.165
+Count-Sketch: Insertion Time (ms): 1290.641, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.541
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 3/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 64.860, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.384
+Count-Min: Insertion Time (ms): 624.845, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.463
+Count-Min (Conservative): Insertion Time (ms): 707.188, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.130
+Count-Sketch: Insertion Time (ms): 1172.146, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.422
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 4/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 138.931, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.601
+Count-Min: Insertion Time (ms): 568.646, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.444
+Count-Min (Conservative): Insertion Time (ms): 605.971, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.232
+Count-Sketch: Insertion Time (ms): 712.188, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 12.051
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 5/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 131.646, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.421
+Count-Min: Insertion Time (ms): 510.602, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.159
+Count-Min (Conservative): Insertion Time (ms): 610.572, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.415
+Count-Sketch: Insertion Time (ms): 1306.724, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.697
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 6/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 137.445, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.533
+Count-Min: Insertion Time (ms): 667.350, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.978
+Count-Min (Conservative): Insertion Time (ms): 685.574, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.504
+Count-Sketch: Insertion Time (ms): 889.282, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.692
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 7/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 136.340, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.439
+Count-Min: Insertion Time (ms): 713.855, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.261
+Count-Min (Conservative): Insertion Time (ms): 689.580, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.211
+Count-Sketch: Insertion Time (ms): 1149.440, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.443
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 8/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 166.793, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 3.337
+Count-Min: Insertion Time (ms): 661.595, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.187
+Count-Min (Conservative): Insertion Time (ms): 620.761, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.229
+Count-Sketch: Insertion Time (ms): 996.016, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.657
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 9/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 136.810, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.506
+Count-Min: Insertion Time (ms): 644.284, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.383
+Count-Min (Conservative): Insertion Time (ms): 694.769, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.275
+Count-Sketch: Insertion Time (ms): 1292.025, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.942
+
+/home/filippo/freq_estimation/benchmark < synth_data/datasets/raw_data/zipf.dat (run 10/10)
+started readingRead keys from input stream
+Estimated size of MisraGries object: 265856 bytes now (0 entries, max 1025360 bytes at k=31646)
+Current state of table: 
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 316.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Count-Min bound violations: 0, max overestimate: 14, allowed: 1220.000
+Estimated size of CountMin object: 1049936 bytes (table: 1049216, hashes: 448)
+Table too large to print
+Estimated size of CountSketch object: 1087272 bytes (table: 1053504, hashes: 33456)
+Table too large to print
+Count-Sketch bound violations: 0, max absolute error: 178, allowed: 56659.644
+Misra-Gries: Insertion Time (ms): 138.835, MAE: 1.184, RMSE: 1.372, Max AE: 2, Estimation Time (ms): 1.518
+Count-Min: Insertion Time (ms): 650.237, MAE: 1.937, RMSE: 2.442, Max AE: 14, Estimation Time (ms): 3.110
+Count-Min (Conservative): Insertion Time (ms): 699.296, MAE: 0.734, RMSE: 1.130, Max AE: 8, Estimation Time (ms): 3.486
+Count-Sketch: Insertion Time (ms): 1289.200, MAE: 1.907, RMSE: 3.664, Max AE: 178, Estimation Time (ms): 8.672
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 1/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 114.243, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.128
+Count-Min: Insertion Time (ms): 617.724, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.271
+Count-Min (Conservative): Insertion Time (ms): 879.047, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 3.168
+Count-Sketch: Insertion Time (ms): 1660.863, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 6.085
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 2/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 115.548, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.095
+Count-Min: Insertion Time (ms): 640.793, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.314
+Count-Min (Conservative): Insertion Time (ms): 762.024, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.285
+Count-Sketch: Insertion Time (ms): 909.832, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 5.934
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 3/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 110.287, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.095
+Count-Min: Insertion Time (ms): 683.948, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.642
+Count-Min (Conservative): Insertion Time (ms): 1334.181, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 3.110
+Count-Sketch: Insertion Time (ms): 1743.441, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 9.459
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 4/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 108.768, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.111
+Count-Min: Insertion Time (ms): 614.588, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.309
+Count-Min (Conservative): Insertion Time (ms): 744.110, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.316
+Count-Sketch: Insertion Time (ms): 1668.656, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 6.431
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 5/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 107.673, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.098
+Count-Min: Insertion Time (ms): 750.202, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.968
+Count-Min (Conservative): Insertion Time (ms): 794.572, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.875
+Count-Sketch: Insertion Time (ms): 1360.450, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 6.233
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 6/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 109.006, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.070
+Count-Min: Insertion Time (ms): 621.329, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.360
+Count-Min (Conservative): Insertion Time (ms): 734.460, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.216
+Count-Sketch: Insertion Time (ms): 1661.862, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 6.096
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 7/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 201.921, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.272
+Count-Min: Insertion Time (ms): 792.750, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.325
+Count-Min (Conservative): Insertion Time (ms): 928.327, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.302
+Count-Sketch: Insertion Time (ms): 1649.243, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 6.122
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 8/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 206.141, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.128
+Count-Min: Insertion Time (ms): 796.074, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.295
+Count-Min (Conservative): Insertion Time (ms): 909.481, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.275
+Count-Sketch: Insertion Time (ms): 1660.108, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 6.323
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 9/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 115.296, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.179
+Count-Min: Insertion Time (ms): 780.789, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.247
+Count-Min (Conservative): Insertion Time (ms): 956.004, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.443
+Count-Sketch: Insertion Time (ms): 1528.245, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 5.960
+
+/home/filippo/freq_estimation/benchmark_ddos_csv_format < ddos (run 10/10)
+started readingRead keys from input stream
+Misra-Gries bound violations: 0, max underestimate: 2, allowed: 404.310
+Count-Min bound violations: 0, max overestimate: 61, allowed: 1560.944
+Count-Sketch bound violations: 0, max absolute error: 618, allowed: 36897.581
+Misra-Gries: Insertion Time (ms): 128.129, MAE: 1.722, RMSE: 1.786, Max AE: 2, Estimation Time (ms): 1.135
+Count-Min: Insertion Time (ms): 787.840, MAE: 1.279, RMSE: 2.938, Max AE: 61, Estimation Time (ms): 2.505
+Count-Min (Conservative): Insertion Time (ms): 853.063, MAE: 0.351, RMSE: 1.298, Max AE: 52, Estimation Time (ms): 2.299
+Count-Sketch: Insertion Time (ms): 906.517, MAE: 5.250, RMSE: 11.529, Max AE: 618, Estimation Time (ms): 5.985
+

@@ -22,7 +22,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 STATS_FILE = SCRIPT_DIR / "datasets" / "dataset_stats.json"
 RESULTS_FILE = SCRIPT_DIR / "results" / "results_10runs_raw.txt"
 RAW_DATA_DIR = SCRIPT_DIR / "datasets" / "raw_data"
-OUT_DIR = SCRIPT_DIR / "figures_raw"
+OUT_DIR = SCRIPT_DIR / "figures_raw_v2"
 
 graphs.OUT_DIR = OUT_DIR
 graphs.CSV_DIR = RAW_DATA_DIR

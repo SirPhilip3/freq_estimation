@@ -232,6 +232,9 @@ int main() {
     float epsilon = 0.0005f;
     float delta = 0.0005f;
     // bool validation_enabled = false; 
+    float epsilon_MS = 0.0000316f;
+    float epsilon_CM = 0.000122f;
+    float epsilon_CS = 0.0135f;
 
     printf("started reading");
 
@@ -240,8 +243,9 @@ int main() {
 
     printf("Read keys from input stream\n");
 
+
     //! MS
-    MisraGries misra_gries(epsilon);
+    MisraGries misra_gries(epsilon_MS);
     auto insertion_time_ms_ms = measure_insertion_ms(misra_gries, keys);
     ErrorMetrics metrics_ms = calculate_errors(misra_gries, exact_counts);
 
@@ -249,7 +253,7 @@ int main() {
         misra_gries,
         exact_counts,
         keys.size(),
-        epsilon
+        epsilon_MS
     );
 
     printf(
@@ -259,8 +263,9 @@ int main() {
         mg_bounds.allowed_error
     );
     
+
     //! CM
-    CountMin count_min(epsilon, delta);
+    CountMin count_min(epsilon_CM, delta);
     auto insertion_time_ms_cm = measure_insertion_ms(count_min, keys);
     ErrorMetrics metrics_cm = calculate_errors(count_min, exact_counts);
 
@@ -268,7 +273,7 @@ int main() {
         count_min,
         exact_counts,
         keys.size(),
-        epsilon
+        epsilon_CM
     );
 
     printf(
@@ -279,21 +284,22 @@ int main() {
     );
 
     //! CMU
-    CountMin count_min_conservative(epsilon, delta, true);
+    CountMin count_min_conservative(epsilon_CM, delta, true);
     // we use the same d and w computation as the standard Count-Min sketch, but with conservative update enabled
     auto insertion_time_ms_cmu = measure_insertion_ms(count_min_conservative, keys);
     ErrorMetrics metrics_cmu = calculate_errors(count_min_conservative, exact_counts);
     // no bounds calculation 
 
+
     // ! CS
-    CountSketch count_sketch(epsilon, delta);
+    CountSketch count_sketch(epsilon_CS, delta);
     auto insertion_time_ms_cs = measure_insertion_ms(count_sketch, keys);
     ErrorMetrics metrics_cs = calculate_errors(count_sketch, exact_counts);
 
     const auto cs_bounds = check_count_sketch_bounds(
         count_sketch,
         exact_counts,
-        epsilon
+        epsilon_CS
     );
 
     printf(

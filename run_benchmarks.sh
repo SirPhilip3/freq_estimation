@@ -35,11 +35,11 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # Change these paths directly when needed.
 benchmark="${script_dir}/benchmark"
-benchmark_ddos="${script_dir}/benchmark_ddos"
+benchmark_ddos="${script_dir}/benchmark_ddos_csv_format"
 
 data_dir="${script_dir}/synth_data/datasets/raw_data"
 ddos_archive="${script_dir}/final_dataset.csv.zip"
-output="${script_dir}/synth_data/results/results_10runs_raw.txt"
+output="${script_dir}/synth_data/results/results_10runs_raw_constRAM.txt"
 RUNS="${RUNS:-10}"
 
 if [[ ! -x "$benchmark" ]]; then

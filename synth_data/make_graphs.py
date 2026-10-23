@@ -215,8 +215,40 @@ def fig_accuracy_heatmap(df, datasets):
 
 
 # ---------------------------------------------------------------- figure 2
+# def fig_error_vs_bound(df, datasets, stats):
+#     sketches = ["Misra-Gries", "Count-Min", "Count-Min (Conservative)"]
+#     fig, ax = plt.subplots(figsize=(8, 0.6 * len(datasets) + 1.8))
+#     for i, ds in enumerate(datasets):
+#         bound = EPSILON * stream_length(ds, stats)
+#         for k, sketch in enumerate(sketches):
+#             row = df[(df.dataset == ds) & (df.sketch == sketch)]
+#             if row.empty:
+#                 continue
+#             ax.scatter(row.max_ae.iloc[0] / bound, i + (k - 1) * 0.2, s=70,
+#                        color=SKETCH_COLORS[sketch], marker=SKETCH_MARKERS[sketch],
+#                        edgecolor="black", linewidth=0.5, zorder=3)
+#     ax.axvline(1, color="black", linestyle="--", linewidth=1)
+#     ax.annotate("guaranteed bound", (1, len(datasets) - 0.45), ha="right",
+#                 va="center", fontsize=8.5, xytext=(-4, 0), textcoords="offset points")
+#     ax.set_xscale("log")
+#     ax.set_yticks(range(len(datasets)))
+#     ax.set_yticklabels(labels(datasets))
+#     ax.set_ylim(len(datasets) - 0.3, -0.7)
+#     ax.set_xlabel(r"Maximum error / ($\epsilon\,m$)   (log scale, lower is better)")
+#     ax.set_title("How much of the guaranteed bound is used")
+#     ax.grid(axis="x", which="both", alpha=0.3)
+#     sketch_legend(fig, sketches=sketches, loc="lower center", ncol=3,
+#                   bbox_to_anchor=(0.5, -0.08))
+#     fig.text(0.5, -0.13, "Count-Sketch is not shown: its error is zero on these datasets.",
+#              ha="center", fontsize=8.5)
+#     save(fig, "error_vs_bound")
+
 def fig_error_vs_bound(df, datasets, stats):
+    # sketches = SKETCH_ORDER
     sketches = ["Misra-Gries", "Count-Min", "Count-Min (Conservative)"]
+    positive_errors = df["max_ae"][df["max_ae"] > 0]
+    floor = positive_errors.min() / 3 if not positive_errors.empty else 1
+
     fig, ax = plt.subplots(figsize=(8, 0.6 * len(datasets) + 1.8))
     for i, ds in enumerate(datasets):
         bound = EPSILON * stream_length(ds, stats)
@@ -224,41 +256,145 @@ def fig_error_vs_bound(df, datasets, stats):
             row = df[(df.dataset == ds) & (df.sketch == sketch)]
             if row.empty:
                 continue
-            ax.scatter(row.max_ae.iloc[0] / bound, i + (k - 1) * 0.2, s=70,
-                       color=SKETCH_COLORS[sketch], marker=SKETCH_MARKERS[sketch],
-                       edgecolor="black", linewidth=0.5, zorder=3)
+
+            error = row.max_ae.iloc[0]
+            plotted_error = floor if error == 0 else error
+
+            ax.scatter(
+                plotted_error / bound,
+                i + (k - 1.5) * 0.2,
+                s=70,
+                color=SKETCH_COLORS[sketch],
+                marker=SKETCH_MARKERS[sketch],
+                edgecolor="black",
+                linewidth=0.5,
+                zorder=3,
+            )
+
+            if error == 0:
+                ax.annotate(
+                    "0",
+                    (plotted_error / bound, i + (k - 1.5) * 0.2),
+                    xytext=(5, 0),
+                    textcoords="offset points",
+                    va="center",
+                    fontsize=8,
+                )
+
+    for i in range(len(datasets) - 1):
+        ax.axhline(i + 0.5, color="#d9d9d9", linewidth=0.8, zorder=0)
+
     ax.axvline(1, color="black", linestyle="--", linewidth=1)
-    ax.annotate("guaranteed bound", (1, len(datasets) - 0.45), ha="right",
-                va="center", fontsize=8.5, xytext=(-4, 0), textcoords="offset points")
+    ax.annotate(
+        "guaranteed bound",
+        (1, len(datasets) - 0.45),
+        ha="right",
+        va="center",
+        fontsize=8.5,
+        xytext=(-4, 0),
+        textcoords="offset points",
+    )
     ax.set_xscale("log")
     ax.set_yticks(range(len(datasets)))
     ax.set_yticklabels(labels(datasets))
     ax.set_ylim(len(datasets) - 0.3, -0.7)
-    ax.set_xlabel(r"Maximum error / ($\epsilon\,m$)   (log scale, lower is better)")
+    ax.set_xlabel(
+        r"Maximum error / ($\epsilon\,m$)   (log scale, lower is better)"
+    )
     ax.set_title("How much of the guaranteed bound is used")
     ax.grid(axis="x", which="both", alpha=0.3)
-    sketch_legend(fig, sketches=sketches, loc="lower center", ncol=3,
+    sketch_legend(fig, sketches=sketches, loc="lower center", ncol=4,
                   bbox_to_anchor=(0.5, -0.08))
     fig.text(0.5, -0.13, "Count-Sketch is not shown: its error is zero on these datasets.",
-             ha="center", fontsize=8.5)
+            ha="center", fontsize=8.5)
     save(fig, "error_vs_bound")
 
 
 # ---------------------------------------------------------------- figure 3
+# def fig_relative_error(df, datasets, stats):
+#     usable = [d for d in datasets if d in stats]
+#     if not usable:
+#         print("skipped relative_error: CSV files not found in", CSV_DIR)
+#         return
+#     sketches = ["Misra-Gries", "Count-Min", "Count-Min (Conservative)"]
+#     fig, ax = plt.subplots(figsize=(8, 0.6 * len(usable) + 1.8))
+#     for i, ds in enumerate(usable):
+#         mean_freq = stats[ds]["m"] / stats[ds]["distinct"]
+#         for k, sketch in enumerate(sketches):
+#             mae = df[(df.dataset == ds) & (df.sketch == sketch)].mae.iloc[0]
+#             ax.scatter(mae / mean_freq, i + (k - 1) * 0.2, s=70,
+#                        color=SKETCH_COLORS[sketch], marker=SKETCH_MARKERS[sketch],
+#                        edgecolor="black", linewidth=0.5, zorder=3)
+#     ax.axvline(1, color="black", linestyle="--", linewidth=1)
+#     ax.set_xscale("log")
+#     ax.set_yticks(range(len(usable)))
+#     ax.set_yticklabels(labels(usable))
+#     ax.set_ylim(len(usable) - 0.3, -0.7)
+#     ax.set_xlabel("MAE / mean frequency of a key   (log scale, lower is better)")
+#     ax.set_title("Relative error (dashed line: error as large as the typical key)")
+#     ax.grid(axis="x", which="both", alpha=0.3)
+#     sketch_legend(fig, sketches=sketches, loc="lower center", ncol=3,
+#                   bbox_to_anchor=(0.5, -0.08))
+#     fig.text(0.5, -0.13, "Count-Sketch is not shown: its error is zero on these datasets.",
+#              ha="center", fontsize=8.5)
+#     save(fig, "relative_error")
+
 def fig_relative_error(df, datasets, stats):
     usable = [d for d in datasets if d in stats]
     if not usable:
         print("skipped relative_error: CSV files not found in", CSV_DIR)
         return
+
+    # sketches = SKETCH_ORDER
     sketches = ["Misra-Gries", "Count-Min", "Count-Min (Conservative)"]
     fig, ax = plt.subplots(figsize=(8, 0.6 * len(usable) + 1.8))
+
+    relative_errors = []
+    for ds in usable:
+        mean_freq = stats[ds]["m"] / stats[ds]["distinct"]
+        for sketch in sketches:
+            row = df[(df.dataset == ds) & (df.sketch == sketch)]
+            if not row.empty:
+                relative_errors.append(row.mae.iloc[0] / mean_freq)
+
+    positive_errors = [error for error in relative_errors if error > 0]
+    floor = min(positive_errors) / 3 if positive_errors else 1
+
     for i, ds in enumerate(usable):
         mean_freq = stats[ds]["m"] / stats[ds]["distinct"]
+
         for k, sketch in enumerate(sketches):
-            mae = df[(df.dataset == ds) & (df.sketch == sketch)].mae.iloc[0]
-            ax.scatter(mae / mean_freq, i + (k - 1) * 0.2, s=70,
-                       color=SKETCH_COLORS[sketch], marker=SKETCH_MARKERS[sketch],
-                       edgecolor="black", linewidth=0.5, zorder=3)
+            row = df[(df.dataset == ds) & (df.sketch == sketch)]
+            if row.empty:
+                continue
+
+            relative_error = row.mae.iloc[0] / mean_freq
+            plotted_error = floor if relative_error == 0 else relative_error
+
+            ax.scatter(
+                plotted_error,
+                i + (k - 1.5) * 0.2,
+                s=70,
+                color=SKETCH_COLORS[sketch],
+                marker=SKETCH_MARKERS[sketch],
+                edgecolor="black",
+                linewidth=0.5,
+                zorder=3,
+            )
+
+            if relative_error == 0:
+                ax.annotate(
+                    "0",
+                    (plotted_error, i + (k - 1.5) * 0.2),
+                    xytext=(5, 0),
+                    textcoords="offset points",
+                    va="center",
+                    fontsize=8,
+                )
+
+    for i in range(len(usable) - 1):
+        ax.axhline(i + 0.5, color="#d9d9d9", linewidth=0.8, zorder=0)
+
     ax.axvline(1, color="black", linestyle="--", linewidth=1)
     ax.set_xscale("log")
     ax.set_yticks(range(len(usable)))
@@ -267,12 +403,11 @@ def fig_relative_error(df, datasets, stats):
     ax.set_xlabel("MAE / mean frequency of a key   (log scale, lower is better)")
     ax.set_title("Relative error (dashed line: error as large as the typical key)")
     ax.grid(axis="x", which="both", alpha=0.3)
-    sketch_legend(fig, sketches=sketches, loc="lower center", ncol=3,
+    sketch_legend(fig, sketches=sketches, loc="lower center", ncol=4,
                   bbox_to_anchor=(0.5, -0.08))
     fig.text(0.5, -0.13, "Count-Sketch is not shown: its error is zero on these datasets.",
-             ha="center", fontsize=8.5)
+            ha="center", fontsize=8.5)
     save(fig, "relative_error")
-
 
 # ---------------------------------------------------------------- figure 4
 def grouped_barh(ax, tab, lower, upper, datasets, value_fmt):

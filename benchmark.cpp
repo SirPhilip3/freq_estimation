@@ -174,13 +174,13 @@ double measure_insertion_ms(Sketch& sketch, const std::vector<std::uint64_t>& ke
     
     const auto start = std::chrono::steady_clock::now();
 
-    std::printf("Before sketch insertion: %zu KiB\n", current_rss_kib());
+    // std::printf("Before sketch insertion: %zu KiB\n", current_rss_kib());
 
     for (const auto key : keys) {
         sketch.insert(key);
     }
 
-    std::printf("After sketch insertion: %zu KiB\n", current_rss_kib());
+    // std::printf("After sketch insertion: %zu KiB\n", current_rss_kib());
     
     const auto end = std::chrono::steady_clock::now();
 
@@ -236,6 +236,10 @@ int main() {
     float delta = 0.0005f;
     // bool validation_enabled = false; 
 
+    float epsilon_MS = 0.0000316f;
+    float epsilon_CM = 0.000122f;
+    float epsilon_CS = 0.0135f;
+
     printf("started reading");
 
     std::vector<std::uint64_t> keys = read_stream(std::cin);
@@ -244,11 +248,11 @@ int main() {
     printf("Read keys from input stream\n");
 
     //! MS
-    std::printf("Before Misra-Gries: %zu KiB\n", current_rss_kib());
+    // std::printf("Before Misra-Gries: %zu KiB\n", current_rss_kib());
 
-    MisraGries misra_gries(epsilon);
+    MisraGries misra_gries(epsilon_MS);
 
-    std::printf("After Misra-Gries initialization: %zu KiB\n", current_rss_kib());
+    // std::printf("After Misra-Gries initialization: %zu KiB\n", current_rss_kib());
 
     misra_gries.printState();
 
@@ -260,7 +264,7 @@ int main() {
         misra_gries,
         exact_counts,
         keys.size(),
-        epsilon
+        epsilon_MS
     );
 
     printf(
@@ -269,11 +273,11 @@ int main() {
         static_cast<long long>(mg_bounds.maximum_underestimate),
         mg_bounds.allowed_error
     );
-    
+
     //! CM
-    std::printf("Before Count-Min: %zu KiB\n", current_rss_kib());
-    CountMin count_min(epsilon, delta);
-    std::printf("After Count-Min initialization: %zu KiB\n", current_rss_kib());
+    // std::printf("Before Count-Min: %zu KiB\n", current_rss_kib());
+    CountMin count_min(epsilon_CM, delta);
+    // std::printf("After Count-Min initialization: %zu KiB\n", current_rss_kib());
     count_min.printState();
     auto insertion_time_ms_cm = measure_insertion_ms(count_min, keys);
     ErrorMetrics metrics_cm = calculate_errors(count_min, exact_counts);
@@ -282,7 +286,7 @@ int main() {
         count_min,
         exact_counts,
         keys.size(),
-        epsilon
+        epsilon_CM
     );
 
     printf(
@@ -293,20 +297,18 @@ int main() {
     );
 
     // //! CMU
-    std::printf("Before Count-Min (Conservative): %zu KiB\n", current_rss_kib());
-    CountMin count_min_conservative(epsilon, delta, true);
-    std::printf("After Count-Min (Conservative) initialization: %zu KiB\n", current_rss_kib());
+    // std::printf("Before Count-Min (Conservative): %zu KiB\n", current_rss_kib());
+    CountMin count_min_conservative(epsilon_CM, delta, true);
+    // std::printf("After Count-Min (Conservative) initialization: %zu KiB\n", current_rss_kib());
     count_min_conservative.printState();
     auto insertion_time_ms_cmu = measure_insertion_ms(count_min_conservative, keys);
     ErrorMetrics metrics_cmu = calculate_errors(count_min_conservative, exact_counts);
     // no bound computation for conservative updated
 
-
     // ! CS
-    std::printf("Before Count-Sketch: %zu KiB\n", current_rss_kib());
-    CountSketch count_sketch(epsilon, delta); //! int64 vs uint64_t in return, can return negative values
-    //! ho cambiato a int64 tutti gli uint64_t in return, perche countsketch puo ritornare valori negativi
-    std::printf("After Count-Sketch initialization: %zu KiB\n", current_rss_kib());
+    // std::printf("Before Count-Sketch: %zu KiB\n", current_rss_kib());
+    CountSketch count_sketch(epsilon_CS, delta); 
+    // std::printf("After Count-Sketch initialization: %zu KiB\n", current_rss_kib());
     count_sketch.printState();
     auto insertion_time_ms_cs = measure_insertion_ms(count_sketch, keys);
     ErrorMetrics metrics_cs = calculate_errors(count_sketch, exact_counts);
@@ -314,7 +316,7 @@ int main() {
     const auto cs_bounds = check_count_sketch_bounds(
         count_sketch,
         exact_counts,
-        epsilon
+        epsilon_CS
     );
 
     printf(
